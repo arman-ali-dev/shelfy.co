@@ -22,8 +22,12 @@ public class CartItem {
     private Cart cart;
 
     @OneToOne(optional = false)
+    @JoinColumn(name = "product_id", nullable = false)
+    private Product product;
+
+    @OneToOne(optional = false)
     @JoinColumn(name = "variant_id", nullable = false)
-    private Variant product;
+    private Variant variant;
 
     private int quantity;
 

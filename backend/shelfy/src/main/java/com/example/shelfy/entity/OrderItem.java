@@ -25,7 +25,11 @@ public class OrderItem {
 
     @ManyToOne(optional = false)
     @JoinColumn(name = "product_id")
-    private Variant product;
+    private Product product;
+
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "variant_id")
+    private Variant variant;
 
     private int quantity;
 

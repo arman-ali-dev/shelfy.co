@@ -11,12 +11,14 @@ import com.example.shelfy.repository.UserRepository;
 import com.example.shelfy.service.AuthService;
 import com.example.shelfy.service.CartService;
 import com.example.shelfy.service.JwtService;
+import com.example.shelfy.service.WishlistService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
@@ -27,9 +29,11 @@ public class AuthServiceImpl implements AuthService {
     private final JwtService jwtService;
     private final AuthenticationManager authenticationManager;
     private final CartService cartService;
+    private final WishlistService wishlistService;
 
 
     @Override
+    @Transactional
     public AuthResponse register(RegisterRequest request) {
         if (userRepository.existsByEmail(request.getEmail())) {
             throw new DuplicateResourceException("User is already exists");
@@ -45,6 +49,7 @@ public class AuthServiceImpl implements AuthService {
 
         User savedUser = userRepository.save(user);
         cartService.createCart(savedUser);
+        wishlistService.createWishlist(savedUser);
 
         Authentication authentication = authenticationManager.authenticate(
                 UsernamePasswordAuthenticationToken.unauthenticated(

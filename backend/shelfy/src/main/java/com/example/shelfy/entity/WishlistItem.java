@@ -2,6 +2,7 @@ package com.example.shelfy.entity;
 
 import jakarta.persistence.*;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
@@ -12,6 +13,7 @@ import java.time.LocalDateTime;
 @Table(name = "wishlist_items")
 @Getter
 @Setter
+@NoArgsConstructor
 public class WishlistItem {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -23,7 +25,11 @@ public class WishlistItem {
 
     @ManyToOne(optional = false)
     @JoinColumn(name = "product_id")
-    private Variant product;
+    private Product product;
+
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "variant_id")
+    private Variant variant;
 
     @CreationTimestamp
     @Column(nullable = false, updatable = false)
@@ -43,5 +49,11 @@ public class WishlistItem {
     @Override
     public int hashCode() {
         return WishlistItem.class.hashCode();
+    }
+
+    public WishlistItem(Wishlist wishlist, Product product, Variant variant) {
+        this.wishlist = wishlist;
+        this.product = product;
+        this.variant = variant;
     }
 }

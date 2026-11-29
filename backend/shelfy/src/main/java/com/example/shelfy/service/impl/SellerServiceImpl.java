@@ -43,7 +43,7 @@ public class SellerServiceImpl implements SellerService {
     public AuthResponse becomeSeller(BecomeSellerRequest request) {
         User currentUser = userService.getCurrentUser();
 
-        if (sellerRepository.findByUser(currentUser) != null) {
+        if (sellerRepository.existsByUser(currentUser)) {
             throw new DuplicateResourceException("You're already a seller");
         }
 

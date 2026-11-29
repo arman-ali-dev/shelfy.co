@@ -13,12 +13,12 @@ public class CartServiceImpl implements CartService {
     private final CartRepository cartRepository;
 
     @Override
-    public Cart createCart(User user) {
+    public void createCart(User user) {
         Cart cart = new Cart();
         cart.setUser(user);
         cart.setSubTotalPrice(0L);
         cart.setTotalPrice(0L);
         cart.setDiscount(0.0);
-        return cartRepository.save(cart);
+        cartRepository.save(cart);
     }
 }

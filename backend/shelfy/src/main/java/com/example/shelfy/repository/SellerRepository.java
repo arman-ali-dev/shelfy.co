@@ -11,5 +11,7 @@ import java.util.Optional;
 public interface SellerRepository extends JpaRepository<Seller, Long> {
     Optional<Seller> findByUser(User user);
 
+    boolean existsByUser(User user);
+
     List<Seller> findAllByOrderByCreatedAtDesc();
 }
