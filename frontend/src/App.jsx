@@ -15,6 +15,7 @@ import OrderSuccess from "./pages/Checkout/OrderSuccess";
 import Review from "./pages/Review/Review";
 import SellerDashboard from "./pages/Seller/SellerDashboard";
 import AdminDashboard from "./pages/Admin/AdminDashboard";
+import BecomeSeller from "./pages/Seller/BecomeSeller/BecomeSeller";
 
 const App = () => {
   const location = useLocation();
@@ -77,6 +78,7 @@ const App = () => {
         <Route element={<Checkout />} path="/checkout" />
         <Route element={<OrderSuccess />} path="/order-placed" />
         <Route element={<Review />} path="/reviews" />
+        <Route element={<BecomeSeller />} path="/become-a-seller" />
         <Route element={<SellerDashboard />} path="/seller/*" />
         <Route element={<AdminDashboard />} path="/admin/*" />
         <Route element={<NotFound />} path="*" />

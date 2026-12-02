@@ -1,5 +1,10 @@
+import { yupResolver } from "@hookform/resolvers/yup";
 import { Button, CircularProgress, TextField } from "@mui/material";
-import { Link } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { Link, useNavigate } from "react-router-dom";
+import { loginSchema } from "../../validations/authSchema";
+import { loginThunk } from "../../store/authSlice";
+import { useForm } from "react-hook-form";
 
 const inputPropsSX = {
   sx: {
@@ -15,56 +20,111 @@ const inputPropsSX = {
 };
 
 const Login = () => {
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+
+  const {
+    register,
+    handleSubmit,
+    setError,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    resolver: yupResolver(loginSchema),
+    mode: "onBlur",
+    defaultValues: {
+      email: "",
+      password: "",
+    },
+  });
+
+  const onSubmit = async (data) => {
+    try {
+      await dispatch(loginThunk(data)).unwrap();
+      navigate("/");
+    } catch (err) {
+      setError("root", { message: err });
+    }
+  };
+
   return (
     <>
       <div className="flex justify-center h-[90vh] items-center">
         <div className="py-8  md:w-112.5 w-full rounded-md shadow-lg">
           <div className="py-3">
-            <div className="px-5 pt-10">
+            <form onSubmit={handleSubmit(onSubmit)} className="px-5 pt-10">
               <h1 className="text-center font-bold lg:text-3xl text-xl pb-6">
                 Login
               </h1>
               <div className="lg:space-y-5 space-y-3">
                 <div>
-                  <TextField
-                    fullWidth
-                    name="email"
-                    label="Email"
-                    InputProps={inputPropsSX}
-                    InputLabelProps={{
-                      sx: { fontSize: { xs: "13px", md: "16px" } },
-                    }}
+                  <input
+                    {...register("email")}
+                    type="text"
+                    id="email"
+                    placeholder="Email"
+                    aria-invalid={!errors.email}
+                    className={`${errors.email ? "border-red-500" : "border-[#B7B7B7]"} outline-0 w-full  border text-[16px] pr-4 pl-4 py-3 rounded-md`}
                   />
+
+                  {errors.email && (
+                    <p className="text-red-500 text-[12px] mt-1 ml-1">
+                      {errors.email.message}
+                    </p>
+                  )}
                 </div>
 
                 <div>
-                  <TextField
-                    fullWidth
-                    name="password"
-                    label="Password"
-                    InputProps={inputPropsSX}
-                    InputLabelProps={{
-                      sx: { fontSize: { xs: "13px", md: "16px" } },
-                    }}
+                  <input
+                    {...register("password")}
+                    type="text"
+                    id="password"
+                    placeholder="Password"
+                    aria-invalid={!errors.password}
+                    className={`${errors.password ? "border-red-500" : "border-[#B7B7B7]"} outline-0 w-full  border text-[16px] pr-4 pl-4 py-3 rounded-md`}
                   />
+
+                  {errors.password && (
+                    <p className="text-red-500 text-[12px] mt-1 ml-1">
+                      {errors.password.message}
+                    </p>
+                  )}
                 </div>
+
+                {errors.root && (
+                  <p
+                    role="alert"
+                    className="text-red-500 text-[13px] mt-4 text-center"
+                  >
+                    {errors.root.message}
+                  </p>
+                )}
 
                 <div className="space-y-3">
                   <Button
+                    type="submit"
+                    disabled={isSubmitting}
                     fullWidth
-                    variant="contained"
                     sx={{
-                      py: { xs: "8px", md: "11px" },
+                      height: "50px",
                       textTransform: "capitalize",
-                      background: "#000",
+                      backgroundColor: "#000",
+                      border: "1px solid #000",
+                      color: "#fff",
+                      paddingX: "30px",
+                      fontSize: "16px",
+                      borderRadius: "7px",
+                      position: "relative",
+                      "&:hover": {
+                        backgroundColor: "#111",
+                      },
                     }}
                   >
-                    {false ? (
-                      <CircularProgress size={22} sx={{ color: "#fff" }} />
-                    ) : (
-                      <span className="font-medium text-[13px] lg:text-[14px]">
-                        Login
-                      </span>
+                    {isSubmitting && (
+                      <CircularProgress size={15} sx={{ color: "#fff" }} />
+                    )}
+
+                    {!isSubmitting && (
+                      <span className="font-medium">Sign In</span>
                     )}
                   </Button>
                 </div>
@@ -81,7 +141,7 @@ const Login = () => {
                   </Link>
                 </div>
               </div>
-            </div>
+            </form>
           </div>
         </div>
       </div>
