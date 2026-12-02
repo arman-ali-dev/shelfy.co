@@ -2,6 +2,7 @@ package com.example.shelfy.entity;
 
 import jakarta.persistence.*;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
@@ -12,6 +13,7 @@ import java.time.LocalDateTime;
 @Table(name = "cart_items")
 @Getter
 @Setter
+@NoArgsConstructor
 public class CartItem {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -21,11 +23,11 @@ public class CartItem {
     @JoinColumn(name = "cart_id")
     private Cart cart;
 
-    @OneToOne(optional = false)
+    @ManyToOne(optional = false)
     @JoinColumn(name = "product_id", nullable = false)
     private Product product;
 
-    @OneToOne(optional = false)
+    @ManyToOne(optional = false)
     @JoinColumn(name = "variant_id", nullable = false)
     private Variant variant;
 
@@ -52,5 +54,13 @@ public class CartItem {
     @Override
     public int hashCode() {
         return CartItem.class.hashCode();
+    }
+
+    public CartItem(Cart cart, Product product, Variant variant, int quantity, Long totalPrice) {
+        this.cart = cart;
+        this.product = product;
+        this.variant = variant;
+        this.quantity = quantity;
+        this.totalPrice = totalPrice;
     }
 }

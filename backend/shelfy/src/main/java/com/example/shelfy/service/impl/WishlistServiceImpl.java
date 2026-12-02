@@ -1,6 +1,6 @@
 package com.example.shelfy.service.impl;
 
-import com.example.shelfy.dto.request.AddToItemWishlistRequest;
+import com.example.shelfy.dto.request.AddItemToWishlistRequest;
 import com.example.shelfy.dto.response.VariantResponse;
 import com.example.shelfy.dto.response.WishlistItemResponse;
 import com.example.shelfy.entity.*;
@@ -17,7 +17,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -39,10 +38,10 @@ public class WishlistServiceImpl implements WishlistService {
     }
 
     @Override
-    public WishlistItemResponse addItemToWishlist(Long productId, AddToItemWishlistRequest request) {
+    public WishlistItemResponse addItemToWishlist(Long productId, AddItemToWishlistRequest request) {
         User currentUser = userService.getCurrentUser();
         Product product = productService.getProductById(productId);
-        Variant variant = variantService.getVariantById(request.getVariantId());
+        Variant variant = variantService.getVariant(request.getVariantId(), productId);
         Wishlist wishlist = this.getWishlistByUser(currentUser);
 
         if (wishlistItemRepository.existsByWishlistAndProduct(wishlist, product)) {

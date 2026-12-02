@@ -1,6 +1,6 @@
 package com.example.shelfy.controller.customer;
 
-import com.example.shelfy.dto.request.AddToItemWishlistRequest;
+import com.example.shelfy.dto.request.AddItemToWishlistRequest;
 import com.example.shelfy.dto.response.WishlistItemResponse;
 import com.example.shelfy.service.WishlistService;
 import jakarta.validation.Valid;
@@ -20,7 +20,7 @@ public class WishlistController {
 
     @PostMapping("/{productId}")
     public ResponseEntity<WishlistItemResponse> addItemToWishlistHandler(
-            @PathVariable Long productId, @RequestBody @Valid AddToItemWishlistRequest request) {
+            @PathVariable Long productId, @RequestBody @Valid AddItemToWishlistRequest request) {
         WishlistItemResponse response = wishlistService.addItemToWishlist(productId, request);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
