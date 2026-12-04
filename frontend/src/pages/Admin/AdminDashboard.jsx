@@ -14,10 +14,10 @@ import { Divider } from "@mui/material";
 import { Route, Routes, useNavigate } from "react-router-dom";
 import Category from "./Category/Category";
 import AddCategory from "./Category/AddCategory";
-import CouponCodes from "./CouponCode/CouponCodes";
-import AddCouponCode from "./CouponCode/AddCouponCode";
+import Coupons from "./CouponCode/Coupons";
 import Sellers from "./Seller/Sellers";
 import Users from "./User/Users";
+import AddCoupon from "./CouponCode/AddCoupon";
 
 const menu = [
   {
@@ -145,8 +145,8 @@ const AdminDashboard = () => {
           <Routes>
             <Route path="/categories" element={<Category />} />
             <Route path="/add-category" element={<AddCategory />} />
-            <Route path="/coupons" element={<CouponCodes />} />
-            <Route path="/add-coupon" element={<AddCouponCode />} />
+            <Route path="/coupons" element={<Coupons />} />
+            <Route path="/add-coupon" element={<AddCoupon />} />
             <Route path="/sellers" element={<Sellers />} />
             <Route path="/users" element={<Users />} />
           </Routes>

@@ -45,7 +45,6 @@ export const getAllCategories = createAsyncThunk(
   async (_, { rejectWithValue }) => {
     try {
       const res = await getAllCategoriesApi();
-      console.log(res);
 
       return res;
     } catch (err) {

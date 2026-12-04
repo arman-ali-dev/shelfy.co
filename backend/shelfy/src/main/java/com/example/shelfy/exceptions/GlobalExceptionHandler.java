@@ -34,6 +34,22 @@ public class GlobalExceptionHandler {
                 .body(responseDto);
     }
 
+    @ExceptionHandler(InvalidResourceException.class)
+    public ResponseEntity<ExceptionResponse> handleInvalidResourceException(InvalidResourceException ex,
+                                                                            HttpServletRequest request) {
+        ExceptionResponse responseDto = new ExceptionResponse(
+                LocalDateTime.now(),
+                HttpStatus.BAD_REQUEST.value(),
+                HttpStatus.BAD_REQUEST.getReasonPhrase(),
+                ex.getMessage(),
+                request.getRequestURI()
+        );
+
+        return ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
+                .body(responseDto);
+    }
+
     @ExceptionHandler(UnauthorizedException.class)
     public ResponseEntity<ExceptionResponse> handleUnauthorizedException(UnauthorizedException ex,
                                                                          HttpServletRequest request) {

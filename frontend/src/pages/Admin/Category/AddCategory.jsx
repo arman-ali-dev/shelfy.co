@@ -2,19 +2,16 @@ import AddPhotoAlternateIcon from "@mui/icons-material/AddPhotoAlternate";
 import {
   Button,
   CircularProgress,
-  IconButton,
-  TextField,
   Select,
   MenuItem,
   Snackbar,
   Alert,
 } from "@mui/material";
-import CloseIcon from "@mui/icons-material/Close";
 import { categorySchema } from "../../../validations/categorySchema";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useDispatch } from "react-redux";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { createCategory } from "../../../store/admin/categorySlice";
 import { uploadToCloudinary } from "../../../util/uploadToCloudinary";
 

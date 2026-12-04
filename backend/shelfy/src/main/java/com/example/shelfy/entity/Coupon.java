@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.DecimalMax;
 import jakarta.validation.constraints.DecimalMin;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
@@ -14,12 +15,13 @@ import java.time.LocalDateTime;
 @Table(name = "coupons")
 @Getter
 @Setter
+@NoArgsConstructor
 public class Coupon {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, length = 20)
+    @Column(nullable = false, length = 20, unique = true)
     private String code;
 
     @Column(nullable = false)
@@ -52,6 +54,20 @@ public class Coupon {
         if (this == o) return true;
         if (!(o instanceof Coupon other)) return false;
         return id != null && id.equals(other.getId());
+    }
+
+    public Coupon(String code,
+                  Double discount,
+                  Long minOrderAmount,
+                  LocalDateTime startDate,
+                  LocalDateTime endDate,
+                  Long usageLimit) {
+        this.code = code;
+        this.discount = discount;
+        this.minOrderAmount = minOrderAmount;
+        this.startDate = startDate;
+        this.endDate = endDate;
+        this.usageLimit = usageLimit;
     }
 
     @Override
