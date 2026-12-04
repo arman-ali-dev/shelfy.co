@@ -82,6 +82,8 @@ public class CategoryServiceImpl implements CategoryService {
                 category.getId(),
                 category.getName(),
                 category.getDescription(),
-                category.getImage());
+                category.getImage(),
+                category.getParentCategory() == null ? null : category.getParentCategory().getId()
+        );
     }
 }

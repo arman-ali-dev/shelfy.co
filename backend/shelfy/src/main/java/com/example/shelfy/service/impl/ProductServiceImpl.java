@@ -179,7 +179,8 @@ public class ProductServiceImpl implements ProductService {
                         product.getCategory().getId(),
                         product.getCategory().getName(),
                         product.getCategory().getDescription(),
-                        product.getCategory().getImage()),
+                        product.getCategory().getImage(),
+                        product.getCategory().getParentCategory() == null ? null : product.getCategory().getParentCategory().getId() ),
                 product.getVariants()
                         .stream()
                         .map(this::mapToVariantResponse)

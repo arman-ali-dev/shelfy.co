@@ -9,8 +9,29 @@ import {
   TableHead,
   TableRow,
 } from "@mui/material";
+import { useState } from "react";
+import { useSelector } from "react-redux";
 
 const SellerTable = () => {
+  const { sellers, loading } = useSelector((state) => state.adminSeller);
+
+  // Pagination
+  const [page, setPage] = useState(1);
+  const rowsPerPage = 4;
+
+  const startIndex = (page - 1) * rowsPerPage;
+  const endIndex = startIndex + rowsPerPage;
+  const paginatedSellers = sellers?.slice(startIndex, endIndex);
+  const totalPages = Math.ceil(sellers?.length / rowsPerPage) || 1;
+
+  const formatDate = (date) => {
+    return new Date(date).toLocaleDateString("en-GB", {
+      day: "2-digit",
+      month: "long",
+      year: "numeric",
+    });
+  };
+
   return (
     <>
       <TableContainer
@@ -40,58 +61,58 @@ const SellerTable = () => {
           </TableHead>
 
           <TableBody>
-            {false &&
-              Array.from(new Array(5)).map((_, index) => (
-                <TableRow key={index}>
-                  <TableCell>
-                    <Skeleton variant="text" width="20%" />
-                  </TableCell>
+            {loading
+              ? Array.from(new Array(4)).map((_, index) => (
+                  <TableRow key={index}>
+                    <TableCell>
+                      <Skeleton variant="text" width="20%" />
+                    </TableCell>
 
-                  <TableCell align="right">
-                    <Skeleton variant="text" width="100%" />
-                  </TableCell>
+                    <TableCell align="right">
+                      <Skeleton variant="text" width="100%" />
+                    </TableCell>
 
-                  <TableCell>
-                    <Skeleton variant="text" width="100%" />
-                  </TableCell>
+                    <TableCell>
+                      <Skeleton variant="text" width="100%" />
+                    </TableCell>
 
-                  <TableCell>
-                    <Skeleton variant="text" width="100%" />
-                  </TableCell>
-                  <TableCell>
-                    <Skeleton variant="text" width="100%" />
-                  </TableCell>
+                    <TableCell>
+                      <Skeleton variant="text" width="100%" />
+                    </TableCell>
+                    <TableCell>
+                      <Skeleton variant="text" width="100%" />
+                    </TableCell>
 
-                  <TableCell>
-                    <Skeleton variant="text" width="100%" />
-                  </TableCell>
+                    <TableCell>
+                      <Skeleton variant="text" width="100%" />
+                    </TableCell>
 
-                  <TableCell>
-                    <Skeleton variant="text" width="100%" />
-                  </TableCell>
-                  <TableCell>
-                    <Skeleton variant="text" width="100%" />
-                  </TableCell>
-                  <TableCell>
-                    <Skeleton variant="text" width="100%" />
-                  </TableCell>
-                </TableRow>
-              ))}
-            {[1, 2, 3].map((s) => (
-              <TableRow>
-                <TableCell>1</TableCell>
-                <TableCell>Arman Ali</TableCell>
-                <TableCell>armanali.dev@gmail.com</TableCell>
-                <TableCell>Apprax Solutions</TableCell>
-                <TableCell>22AAAAA0000A1Z5</TableCell>
-                <TableCell>12 July 2026</TableCell>
-                <TableCell>Yes</TableCell>
-                <TableCell>Yes</TableCell>
-                <TableCell>234</TableCell>
-              </TableRow>
-            ))}
+                    <TableCell>
+                      <Skeleton variant="text" width="100%" />
+                    </TableCell>
+                    <TableCell>
+                      <Skeleton variant="text" width="100%" />
+                    </TableCell>
+                    <TableCell>
+                      <Skeleton variant="text" width="100%" />
+                    </TableCell>
+                  </TableRow>
+                ))
+              : paginatedSellers?.map((s) => (
+                  <TableRow key={s.id}>
+                    <TableCell>{s.id}</TableCell>
+                    <TableCell>{s.fullName}</TableCell>
+                    <TableCell>{s.email}</TableCell>
+                    <TableCell>{s.businessName}</TableCell>
+                    <TableCell>{s.gstin}</TableCell>
+                    <TableCell>{formatDate(s.createdAt)}</TableCell>
+                    <TableCell>Yes</TableCell>
+                    <TableCell>Yes</TableCell>
+                    <TableCell>234</TableCell>
+                  </TableRow>
+                ))}
 
-            {1 === 0 && (
+            {paginatedSellers?.length === 0 && (
               <TableRow>
                 <TableCell colSpan={8} align="center">
                   No sellers found.
@@ -104,9 +125,9 @@ const SellerTable = () => {
 
       <div className="mt-10 flex justify-center">
         <Pagination
-          count={10}
-          page={1}
-          onChange={(event, value) => setPage(value)}
+          count={totalPages}
+          page={page}
+          onChange={(_, value) => setPage(value)}
           variant="outlined"
           shape="rounded"
           color="primary"

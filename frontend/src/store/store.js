@@ -11,11 +11,19 @@ import {
 } from "redux-persist";
 import storageModule from "redux-persist/lib/storage";
 import authReducer from "./authSlice";
+import adminCategoryReducer from "./admin/categorySlice";
+import adminSellerReducer from "./admin/sellerSlice";
+import adminUserReducer from "./admin/userSlice";
 
 const storage = storageModule.default;
 
 const rootReducer = combineReducers({
   auth: authReducer,
+
+  // admin
+  adminCategory: adminCategoryReducer,
+  adminSeller: adminSellerReducer,
+  adminUser: adminUserReducer,
 });
 
 const persistConfig = {
