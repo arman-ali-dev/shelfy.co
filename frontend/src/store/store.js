@@ -15,11 +15,13 @@ import adminCategoryReducer from "./admin/categorySlice";
 import adminSellerReducer from "./admin/sellerSlice";
 import adminUserReducer from "./admin/userSlice";
 import adminCouponReducer from "./admin/couponSlice";
+import userReducer from "./userSlice";
 
 const storage = storageModule.default;
 
 const rootReducer = combineReducers({
   auth: authReducer,
+  user: userReducer,
 
   // admin
   adminCategory: adminCategoryReducer,

@@ -176,7 +176,7 @@ const CategoryTable = () => {
                       </TableCell>
                     </TableRow>
                   ))}
-              {paginatedCategories?.length === 0 && (
+              {!loading && paginatedCategories?.length === 0 && (
                 <TableRow>
                   <TableCell colSpan={4} align="center">
                     No categories found.

@@ -6,14 +6,18 @@ export const createCouponApi = async (data) => {
   return response.data;
 };
 
-export const getAllCouponsApi = async (data) => {
+export const getAllCouponsApi = async () => {
   const response = await api.get("/api/admin/coupons/all");
 
   return response.data;
 };
 
-export const editCouponsApi = async (id, data) => {
+export const editCouponApi = async (id, data) => {
   const response = await api.put(`/api/admin/coupons/${id}`, data);
 
   return response.data;
+};
+
+export const deleteCouponApi = async (id) => {
+  const response = await api.delete(`/api/admin/coupons/${id}`);
 };

@@ -1,13 +1,16 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import {
   createCouponApi,
-  editCouponsApi,
+  deleteCouponApi,
+  editCouponApi,
   getAllCouponsApi,
 } from "../../services/admin/couponSlervice";
 
 const initialState = {
   coupons: [],
   loading: false,
+
+  deleteCouponId: null,
 };
 
 export const createCoupon = createAsyncThunk(
@@ -71,8 +74,35 @@ export const editCoupon = createAsyncThunk(
   "coupons/edit",
   async ({ data, id }, { rejectWithValue }) => {
     try {
-      const res = await editCouponsApi(id, data);
+      const res = await editCouponApi(id, data);
       return res;
+    } catch (err) {
+      let message = "Unexpected error occurred";
+
+      if (err.response) {
+        const status = err.response.status;
+        const serverMsg = err.response.data?.message;
+
+        if (status >= 500) {
+          message = "Server error, please try later";
+        } else {
+          message = serverMsg || "Something went wrong";
+        }
+      } else if (err.request) {
+        message = "Cannot reach server. Check your internet or try later";
+      }
+
+      return rejectWithValue(message);
+    }
+  },
+);
+
+export const deleteCoupon = createAsyncThunk(
+  "coupons/delete",
+  async (id, { rejectWithValue }) => {
+    try {
+      const res = await deleteCouponApi(id);
+      return id;
     } catch (err) {
       let message = "Unexpected error occurred";
 
@@ -119,6 +149,19 @@ const couponSlice = createSlice({
         state.coupons = state.coupons.map((item) =>
           item.id == action.payload.id ? action.payload : item,
         );
+      })
+
+      .addCase(deleteCoupon.pending, (state, action) => {
+        state.deleteCouponId = action.meta.arg;
+      })
+      .addCase(deleteCoupon.fulfilled, (state, action) => {
+        state.coupons = state.coupons.filter(
+          (item) => item.id != action.payload,
+        );
+        state.deleteCouponId = null;
+      })
+      .addCase(deleteCoupon.rejected, (state, _) => {
+        state.deleteCouponId = null;
       });
   },
 });

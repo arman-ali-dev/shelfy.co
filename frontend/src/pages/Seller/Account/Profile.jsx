@@ -1,7 +1,50 @@
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import CancelIcon from "@mui/icons-material/Cancel";
+import { useDispatch, useSelector } from "react-redux";
+import { useEffect } from "react";
+import { fetchProfile } from "../../../store/userSlice";
+import { useForm } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { userProfileSchema } from "../../../validations/userSchema";
 
 const Profile = () => {
+  const { profile } = useSelector((state) => state.user);
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    console.log("kfjh");
+
+    dispatch(fetchProfile());
+  }, [dispatch]);
+
+  const {
+    register,
+    handleSubmit,
+    setError,
+    reset,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    resolver: yupResolver(userProfileSchema),
+    mode: "onBlur",
+    defaultValues: {
+      fullName: profile?.fullName || "",
+      email: profile?.email || "",
+      phoneNumber: profile?.phoneNumber || "",
+      profileImage: profile?.profileImage || "",
+    },
+  });
+
+  useEffect(() => {
+    if (profile) {
+      reset({
+        fullName: profile.fullName || "",
+        email: profile.email || "",
+        phoneNumber: profile.phoneNumber || "",
+        profileImage: profile.profileImage || "",
+      });
+    }
+  }, [profile, reset]);
+
   return (
     <>
       <div class="border-gray-300 border lg:rounded-2xl rounded-md px-6 pt-5 pb-6">
@@ -14,10 +57,16 @@ const Profile = () => {
             <div className="flex-1">
               <label class="lg:text-[15px] text-[13px] font-medium">Name</label>
               <input
-                value={"Arman Ali"}
-                class="w-full mt-0.5 lg:text-[14px] text-[13px] bg-[#F5F5F5] px-4 py-2.5 rounded-md border-0 outline-none"
+                {...register("fullName")}
+                defaultValue={profile?.fullName}
+                class={`${errors.fullName ? "border-red-500" : "border-[#B7B7B7]"} w-full mt-0.5 lg:text-[14px] text-[13px] bg-[#F5F5F5] px-4 py-2.5 rounded-md border-0 outline-none`}
                 type="text"
               />
+              {errors.fullName && (
+                <p className="text-red-500 text-[12px] mt-1 ml-1">
+                  {errors.fullName.message}
+                </p>
+              )}
             </div>
 
             <div className="flex-1">
@@ -25,10 +74,16 @@ const Profile = () => {
                 Email
               </label>
               <input
-                value={"arman@gmail.com"}
-                class="w-full mt-0.5 lg:text-[14px] text-[13px] bg-[#F5F5F5] px-4 py-2.5 rounded-md border-0 outline-none"
+                {...register("email")}
+                defaultValue={profile?.email}
+                class={`${errors.email ? "border-red-500" : "border-[#B7B7B7]"} w-full mt-0.5 lg:text-[14px] text-[13px] bg-[#F5F5F5] px-4 py-2.5 rounded-md border-0 outline-none`}
                 type="text"
               />
+              {errors.email && (
+                <p className="text-red-500 text-[12px] mt-1 ml-1">
+                  {errors.email.message}
+                </p>
+              )}
             </div>
           </div>
 
@@ -38,10 +93,16 @@ const Profile = () => {
                 Phone Number
               </label>
               <input
-                value={"+91 7665407031"}
-                class="w-full mt-0.5 lg:text-[14px] text-[13px] bg-[#F5F5F5] px-4 py-2.5 rounded-md border-0 outline-none"
+                {...register("phoneNumber")}
+                defaultValue={profile?.phoneNumber}
+                class={`${errors.phoneNumber ? "border-red-500" : "border-[#B7B7B7]"} w-full mt-0.5 lg:text-[14px] text-[13px] bg-[#F5F5F5] px-4 py-2.5 rounded-md border-0 outline-none`}
                 type="text"
               />
+              {errors.phoneNumber && (
+                <p className="text-red-500 text-[12px] mt-1 ml-1">
+                  {errors.phoneNumber.message}
+                </p>
+              )}
             </div>
 
             <div className="flex-1">
@@ -49,10 +110,16 @@ const Profile = () => {
                 GSTIN
               </label>
               <input
-                value={"29AAACC1206D2ZB"}
-                class="w-full mt-0.5 lg:text-[14px] text-[13px] bg-[#F5F5F5] px-4 py-2.5 rounded-md border-0 outline-none"
+                {...register("gstin")}
+                defaultValue={profile?.gstin}
+                class={`${errors.gstin ? "border-red-500" : "border-[#B7B7B7]"} w-full mt-0.5 lg:text-[14px] text-[13px] bg-[#F5F5F5] px-4 py-2.5 rounded-md border-0 outline-none`}
                 type="text"
               />
+              {errors.gstin && (
+                <p className="text-red-500 text-[12px] mt-1 ml-1">
+                  {errors.gstin.message}
+                </p>
+              )}
             </div>
           </div>
 
