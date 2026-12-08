@@ -165,7 +165,7 @@ const CouponCodeTable = () => {
                         <div className="flex justify-end gap-2">
                           <IconButton
                             onClick={() => handleOpen(c)}
-                            color="primary"
+                            color="black"
                             size="small"
                           >
                             <EditIcon fontSize="small" />
@@ -205,7 +205,7 @@ const CouponCodeTable = () => {
             onChange={(_, value) => setPage(value)}
             variant="outlined"
             shape="rounded"
-            color="primary"
+            color="black"
           />
         </div>
 

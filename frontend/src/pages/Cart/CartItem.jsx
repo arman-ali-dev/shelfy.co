@@ -100,10 +100,7 @@ const CartItem = () => {
             {false ? (
               <CircularProgress size={12} color="black" />
             ) : (
-              <CloseIcon
-                color="primary"
-                sx={{ fontSize: 20, color: "black" }}
-              />
+              <CloseIcon color="black" sx={{ fontSize: 20, color: "black" }} />
             )}
           </IconButton>
         </div>

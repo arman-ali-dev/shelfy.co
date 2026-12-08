@@ -130,7 +130,7 @@ const SellerTable = () => {
           onChange={(_, value) => setPage(value)}
           variant="outlined"
           shape="rounded"
-          color="primary"
+          color="black"
         />
       </div>
     </>

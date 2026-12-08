@@ -191,7 +191,7 @@ const OrderTable = () => {
           onChange={(event, value) => setPage(value)}
           variant="outlined"
           shape="rounded"
-          color="primary"
+          color="black"
         />
       </div>
 

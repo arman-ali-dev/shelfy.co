@@ -1,7 +1,7 @@
 import * as yup from "yup";
-import { createVariantSchema } from "./variantSchema";
+import { variantSchema } from "./variantSchema";
 
-export const createProductSchema = yup.object({
+export const productSchema = yup.object({
   name: yup
     .string()
     .trim()
@@ -19,7 +19,7 @@ export const createProductSchema = yup.object({
 
   variants: yup
     .array()
-    .of(createVariantSchema)
+    .of(variantSchema)
     .min(1, "At least one variant is required")
     .required("At least one variant is required"),
 

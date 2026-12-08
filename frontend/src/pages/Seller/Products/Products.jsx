@@ -1,6 +1,14 @@
+import { useDispatch } from "react-redux";
 import ProductTable from "./ProductTable";
+import { useEffect } from "react";
+import { fetchProducts } from "../../../store/seller/productSlice";
 
 const Products = () => {
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    dispatch(fetchProducts());
+  }, [dispatch]);
   return (
     <>
       <div>

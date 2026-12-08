@@ -64,7 +64,7 @@ const Navbar = () => {
                   {["Men", "Women", "Electronics"].map((c) => (
                     <li
                       key={c}
-                      className="cursor-pointer hover:text-var(--primary-color) transition-all duration-300 hover:border-var(--primary-color) border-b-2 mt-1 text-[15px]! border-transparent"
+                      className="cursor-pointer hover:text-var(--black-color) transition-all duration-300 hover:border-var(--black-color) border-b-2 mt-1 text-[15px]! border-transparent"
                     >
                       {c}
                     </li>

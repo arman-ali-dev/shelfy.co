@@ -6,19 +6,6 @@ import { loginSchema } from "../../validations/authSchema";
 import { loginThunk } from "../../store/authSlice";
 import { useForm } from "react-hook-form";
 
-const inputPropsSX = {
-  sx: {
-    "& .MuiInputBase-input": {
-      fontSize: { xs: "13px", md: "16px" },
-      "&::placeholder": {
-        fontSize: { xs: "13px", md: "16px" },
-        color: "#888",
-        opacity: 1,
-      },
-    },
-  },
-};
-
 const Login = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
