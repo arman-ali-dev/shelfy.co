@@ -24,16 +24,16 @@ public class SellerController {
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
-    @GetMapping("/profile/{id}")
-    public ResponseEntity<SellerProfileResponse> getProfileHandler(@PathVariable Long id) {
-        SellerProfileResponse response = sellerService.getSellerProfile(id);
+    @GetMapping("/profile")
+    public ResponseEntity<SellerProfileResponse> getProfileHandler() {
+        SellerProfileResponse response = sellerService.getSellerProfile();
         return ResponseEntity.ok(response);
     }
 
-    @PutMapping("/{id}")
+    @PutMapping("/profile")
     public ResponseEntity<SellerProfileResponse> updateProfileHandler(
-            @PathVariable Long id, @RequestBody @Valid UpdateSellerProfileRequest request) {
-        SellerProfileResponse response = sellerService.updateSeller(id, request);
+            @RequestBody @Valid UpdateSellerProfileRequest request) {
+        SellerProfileResponse response = sellerService.updateSeller(request);
         return ResponseEntity.ok(response);
     }
 }

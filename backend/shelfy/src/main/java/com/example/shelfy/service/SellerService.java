@@ -13,11 +13,11 @@ import java.util.List;
 public interface SellerService {
     AuthResponse becomeSeller(BecomeSellerRequest request);
 
-    SellerProfileResponse getSellerProfile(Long id);
+    SellerProfileResponse getSellerProfile();
 
     List<SellerResponse> getAllSellers();
 
-    SellerProfileResponse updateSeller(Long id, UpdateSellerProfileRequest request);
+    SellerProfileResponse updateSeller(UpdateSellerProfileRequest request);
 
     void deleteSeller(Long id);
 

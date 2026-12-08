@@ -18,6 +18,7 @@ import adminCouponReducer from "./admin/couponSlice";
 import userReducer from "./userSlice";
 import sellerProductReducer from "./seller/productSlice";
 import productReducer from "./customer/productSlice";
+import sellerReducer from "./seller/sellerSlice";
 
 const storage = storageModule.default;
 
@@ -36,6 +37,7 @@ const rootReducer = combineReducers({
 
   // seller
   sellerProduct: sellerProductReducer,
+  seller: sellerReducer,
 });
 
 const persistConfig = {

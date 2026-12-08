@@ -93,8 +93,9 @@ public class SellerServiceImpl implements SellerService {
     }
 
     @Override
-    public SellerProfileResponse getSellerProfile(Long id) {
-        Seller seller = this.getSellerById(id);
+    public SellerProfileResponse getSellerProfile() {
+        User user = userService.getCurrentUser();
+        Seller seller = this.getSellerByUser(user);
         return mapToSellerProfileResponse(seller);
     }
 
@@ -108,15 +109,16 @@ public class SellerServiceImpl implements SellerService {
 
     @Override
     @Transactional
-    public SellerProfileResponse updateSeller(Long id, UpdateSellerProfileRequest request) {
-        Seller existingSeller = this.getSellerById(id);
+    public SellerProfileResponse updateSeller(UpdateSellerProfileRequest request) {
+        User currentUser = userService.getCurrentUser();
+        Seller existingSeller = this.getSellerByUser(currentUser);
 
         existingSeller.getUser().setFullName(request.getFullName());
         existingSeller.getUser().setEmail(request.getEmail());
         existingSeller.getUser().setPhoneNumber(request.getPhoneNumber());
         existingSeller.setBusinessName(request.getBusinessName());
         existingSeller.setBusinessEmail(request.getBusinessEmail());
-        existingSeller.setBusinessMobileNumber(request.getBusinessPhoneNumber());
+        existingSeller.setBusinessMobileNumber(request.getBusinessMobileNumber());
         existingSeller.setBusinessAddress(request.getBusinessAddress());
         existingSeller.setBusinessLogo(request.getBusinessLogo());
         existingSeller.setBanner(request.getBanner());
@@ -183,7 +185,13 @@ public class SellerServiceImpl implements SellerService {
                 seller.getAccountNumber(),
                 seller.getAccountHolderName(),
                 seller.getIfscCode(),
-                seller.getPickupAddress(),
+                seller.getPickupAddress().getName(),
+                seller.getPickupAddress().getPhoneNumber(),
+                seller.getPickupAddress().getPinCode(),
+                seller.getPickupAddress().getAddress(),
+                seller.getPickupAddress().getLocality(),
+                seller.getPickupAddress().getCity(),
+                seller.getPickupAddress().getState(),
                 seller.getGstin()
         );
     }

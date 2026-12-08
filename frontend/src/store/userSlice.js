@@ -11,7 +11,6 @@ export const fetchProfile = createAsyncThunk(
   async (_, { rejectWithValue }) => {
     try {
       const res = await fetchProfileApi();
-      console.log(res);
 
       return res;
     } catch (err) {
@@ -40,7 +39,6 @@ export const editProfile = createAsyncThunk(
   async (data, { rejectWithValue }) => {
     try {
       const res = await editProfileApi(data);
-      console.log(res);
 
       return res;
     } catch (err) {

@@ -20,7 +20,6 @@ const UserDetails = () => {
   const {
     register,
     handleSubmit,
-    setError,
     reset,
     setValue,
     getValues,
@@ -82,8 +81,6 @@ const UserDetails = () => {
   };
 
   const onSubmit = async (data) => {
-    console.log(data);
-
     try {
       await dispatch(editProfile(data)).unwrap();
       setSnackType("success");
@@ -240,11 +237,7 @@ const UserDetails = () => {
         onClose={() => setOpenSnack(false)}
         anchorOrigin={{ vertical: "top", horizontal: "right" }}
       >
-        <Alert
-          onClose={() => setOpenSnack(false)}
-          severity={snackType}
-          sx={{ width: "100%", fontSize: "13px" }}
-        >
+        <Alert severity={snackType} sx={{ width: "100%", fontSize: "13px" }}>
           {snackMessage}
         </Alert>
       </Snackbar>

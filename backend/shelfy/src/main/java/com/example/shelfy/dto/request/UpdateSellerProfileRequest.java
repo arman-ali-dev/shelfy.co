@@ -32,8 +32,8 @@ public class UpdateSellerProfileRequest {
     @Size(max = 150, message = "Email cannot exceed 150 characters")
     private String businessEmail;
 
-    @NotNull(message = "Business phone number cannot be null")
-    private Long businessPhoneNumber;
+    @NotNull(message = "Business mobile number cannot be null")
+    private Long businessMobileNumber;
 
     @NotBlank(message = "Business address cannot be blank")
     private String businessAddress;
