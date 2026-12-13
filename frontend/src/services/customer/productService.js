@@ -5,3 +5,21 @@ export const fetchProductApi = async () => {
 
   return response.data;
 };
+
+export const fetchBestSellerProductsApi = async () => {
+  const response = await api.get("/api/products/best-seller");
+
+  return response.data;
+};
+
+export const fetchProductDetailsApi = async (id) => {
+  const response = await api.get(`/api/products/${id}`);
+
+  return response.data;
+};
+
+export const fetchSimilarProductsApi = async (id) => {
+  const response = await api.get(`/api/products/${id}/similar`);
+
+  return response.data;
+};

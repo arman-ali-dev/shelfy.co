@@ -1,5 +1,6 @@
 package com.example.shelfy.dto.response;
 
+import com.example.shelfy.entity.Product;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
@@ -9,7 +10,5 @@ import lombok.Setter;
 @AllArgsConstructor
 public class WishlistItemResponse {
     private Long id;
-    private String productName;
-    private String productDescription;
-    private VariantResponse variant;
+    private ProductResponse product;
 }

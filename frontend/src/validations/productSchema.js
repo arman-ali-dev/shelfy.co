@@ -23,5 +23,5 @@ export const productSchema = yup.object({
     .min(1, "At least one variant is required")
     .required("At least one variant is required"),
 
-  isBestSeller: yup.boolean().default(false),
+  bestSeller: yup.boolean().default(false),
 });

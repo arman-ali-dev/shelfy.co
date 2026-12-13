@@ -1,32 +1,18 @@
 import { useState, useEffect } from "react";
-import { IconButton } from "@mui/material";
+import { IconButton, Skeleton } from "@mui/material";
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import { grey } from "@mui/material/colors";
 import { useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import {
+  addItemToWishlist,
+  removeItemFromWishlist,
+} from "../../../store/customer/wishlistSlice";
+import FavoriteIcon from "@mui/icons-material/Favorite";
 
-const product = {
-  id: 1,
-  name: "Nike Air Zoom Running Sneakers For Men",
-  description:
-    "Lightweight breathable running shoes with cushioned sole and strong grip for daily training and casual wear",
-  variants: [
-    {
-      sellingPrice: 2499,
-      mrpPrice: 4999,
-      discount: 50,
-      images: [
-        "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=600&q=80&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600&q=80&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=600&q=80&auto=format&fit=crop",
-      ],
-    },
-  ],
-};
-
-const ProductCard = () => {
+const ProductCard = ({ product }) => {
   const navigate = useNavigate();
   const [currentImage, setCurrentImage] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
@@ -69,6 +55,28 @@ const ProductCard = () => {
     zIndex: 2,
   };
 
+  // wishlist
+
+  const dispatch = useDispatch();
+
+  const { wishlistItems, addItemId, removeItemId } = useSelector(
+    (state) => state.wishlist,
+  );
+  const wishlistItem = wishlistItems?.find(
+    (item) => item.product.id === product?.id,
+  );
+  console.log(wishlistItems);
+
+  const handleAddItemToWishlist = (e) => {
+    e.stopPropagation();
+    dispatch(addItemToWishlist(product.id));
+  };
+
+  const handleRemoveItemFromWishlist = (e) => {
+    e.stopPropagation();
+    dispatch(removeItemFromWishlist(product.id));
+  };
+
   return (
     <div
       onClick={() => navigate(`/product-details/${product.id}`)}
@@ -95,6 +103,14 @@ const ProductCard = () => {
 
         <IconButton
           size="small"
+          onClick={
+            wishlistItem
+              ? handleRemoveItemFromWishlist
+              : handleAddItemToWishlist
+          }
+          disabled={
+            addItemId === product?.id || removeItemId === wishlistItem?.id
+          }
           sx={{
             position: "absolute",
             top: "12px",
@@ -104,9 +120,17 @@ const ProductCard = () => {
             "&:hover": { backgroundColor: "rgba(255,255,255,0.9)" },
           }}
         >
-          <FavoriteBorderIcon
-            sx={{ color: grey[900], fontSize: { xs: 16, lg: 18 } }}
-          />
+          {product.id === addItemId || product.id === removeItemId ? (
+            <CircularProgress size={13} color="black" />
+          ) : wishlistItem ? (
+            <FavoriteIcon
+              sx={{ color: grey[900], fontSize: { xs: 16, lg: 18 } }}
+            />
+          ) : (
+            <FavoriteBorderIcon
+              sx={{ color: grey[900], fontSize: { xs: 16, lg: 18 } }}
+            />
+          )}
         </IconButton>
 
         {images.length > 1 && (
@@ -191,6 +215,77 @@ const ProductCard = () => {
           >
             Buy Now
           </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export const ProductSkeletonCard = () => {
+  return (
+    <div className="mt-2">
+      <div className="relative overflow-hidden rounded-xl bg-[#f8f8f8]">
+        <Skeleton
+          variant="rectangular"
+          sx={{
+            width: "100%",
+            height: { xs: 170, lg: 230 },
+          }}
+        />
+
+        <Skeleton
+          variant="circular"
+          sx={{
+            width: 28,
+            height: 28,
+            position: "absolute",
+            top: 12,
+            left: 12,
+          }}
+        />
+      </div>
+
+      <div className="px-4">
+        <Skeleton
+          variant="text"
+          sx={{
+            width: "80%",
+            height: 24,
+            marginTop: "12px",
+          }}
+        />
+
+        <Skeleton
+          variant="text"
+          sx={{
+            width: "90%",
+            height: 18,
+          }}
+        />
+
+        <div className="flex gap-2 mt-2">
+          <Skeleton variant="text" width={60} height={20} />
+          <Skeleton variant="text" width={50} height={20} />
+          <Skeleton variant="text" width={45} height={20} />
+        </div>
+
+        <div className="mt-4 flex gap-2 mb-2">
+          <Skeleton
+            variant="rectangular"
+            sx={{
+              width: "100%",
+              height: 36,
+              borderRadius: "999px",
+            }}
+          />
+          <Skeleton
+            variant="rectangular"
+            sx={{
+              width: "100%",
+              height: 36,
+              borderRadius: "999px",
+            }}
+          />
         </div>
       </div>
     </div>

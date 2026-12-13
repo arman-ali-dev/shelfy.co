@@ -1,6 +1,9 @@
 package com.example.shelfy.service.impl;
 
 import com.example.shelfy.dto.request.AddItemToWishlistRequest;
+import com.example.shelfy.dto.request.RemoveItemToWishlistRequest;
+import com.example.shelfy.dto.response.CategoryResponse;
+import com.example.shelfy.dto.response.ProductResponse;
 import com.example.shelfy.dto.response.VariantResponse;
 import com.example.shelfy.dto.response.WishlistItemResponse;
 import com.example.shelfy.entity.*;
@@ -38,17 +41,16 @@ public class WishlistServiceImpl implements WishlistService {
     }
 
     @Override
-    public WishlistItemResponse addItemToWishlist(Long productId, AddItemToWishlistRequest request) {
+    public WishlistItemResponse addItemToWishlist(Long productId) {
         User currentUser = userService.getCurrentUser();
         Product product = productService.getProductById(productId);
-        Variant variant = variantService.getVariant(request.getVariantId(), productId);
         Wishlist wishlist = this.getWishlistByUser(currentUser);
 
         if (wishlistItemRepository.existsByWishlistAndProduct(wishlist, product)) {
             throw new DuplicateResourceException("Already added to wishlist");
         }
 
-        WishlistItem wishlistItem = new WishlistItem(wishlist, product, variant);
+        WishlistItem wishlistItem = new WishlistItem(wishlist, product);
         wishlist.getWishlistItems().add(wishlistItem);
         Wishlist savedWishlist = wishlistRepository.save(wishlist);
 
@@ -62,11 +64,12 @@ public class WishlistServiceImpl implements WishlistService {
     }
 
     @Override
-    public void removeItemFromWishlist(Long wishlistItemId) {
+    public void removeItemFromWishlist(Long productId) {
         User currentUser = userService.getCurrentUser();
-        WishlistItem wishlistItem = wishlistItemRepository.findById(wishlistItemId)
+        Wishlist wishlist = this.getWishlistByUser(currentUser);
+        Product product = productService.getProductById(productId);
+        WishlistItem wishlistItem = wishlistItemRepository.findByWishlistAndProduct(wishlist, product)
                 .orElseThrow(() -> new ResourceNotFoundException("Wishlist item not found"));
-        Wishlist wishlist = wishlistItem.getWishlist();
 
         if (!currentUser.getId().equals(wishlist.getUser().getId())) {
             throw new UnauthorizedAccessException("You're not authorized to remove this item");
@@ -74,7 +77,7 @@ public class WishlistServiceImpl implements WishlistService {
 
         Set<WishlistItem> newWishlistItems = wishlist.getWishlistItems()
                 .stream()
-                .filter(elem -> !elem.getId().equals(wishlistItemId))
+                .filter(elem -> !elem.getId().equals(wishlistItem.getId()))
                 .collect(Collectors.toSet());
 
         wishlist.getWishlistItems().clear();
@@ -111,20 +114,39 @@ public class WishlistServiceImpl implements WishlistService {
     private WishlistItemResponse mapToWishlistItemResponse(WishlistItem wishlistItem) {
         return new WishlistItemResponse(
                 wishlistItem.getId(),
-                wishlistItem.getProduct().getName(),
-                wishlistItem.getProduct().getDescription(),
-                new VariantResponse(
-                        wishlistItem.getVariant().getId(),
-                        wishlistItem.getVariant().getImages(),
-                        wishlistItem.getVariant().getMrpPrice(),
-                        wishlistItem.getVariant().getSellingPrice(),
-                        wishlistItem.getVariant().getDiscount(),
-                        wishlistItem.getVariant().getStock(),
-                        wishlistItem.getVariant().getColor(),
-                        wishlistItem.getVariant().getSize(),
-                        wishlistItem.getVariant().getSpecifications(),
-                        wishlistItem.getVariant().getKeyFeatures()
-                )
+                new ProductResponse(
+                        wishlistItem.getProduct().getId(),
+                        wishlistItem.getProduct().getName(),
+                        wishlistItem.getProduct().getDescription(),
+                        new CategoryResponse(
+                                wishlistItem.getProduct().getCategory().getId(),
+                                wishlistItem.getProduct().getCategory().getName(),
+                                wishlistItem.getProduct().getCategory().getDescription(),
+                                wishlistItem.getProduct().getCategory().getImage(),
+                                wishlistItem.getProduct()
+                                        .getCategory()
+                                        .getParentCategory() == null ? null :
+                                        wishlistItem.getProduct().getCategory().getParentCategory().getId()),
+                        wishlistItem.getProduct().getVariants()
+                                .stream()
+                                .map(this::mapToVariantResponse)
+                                .collect(Collectors.toSet()),
+                        wishlistItem.getProduct().isBestSeller()
+                ));
+    }
+
+    private VariantResponse mapToVariantResponse(Variant variant) {
+        return new VariantResponse(
+                variant.getId(),
+                variant.getImages(),
+                variant.getMrpPrice(),
+                variant.getSellingPrice(),
+                variant.getDiscount(),
+                variant.getStock(),
+                variant.getColor(),
+                variant.getSize(),
+                variant.getSpecifications(),
+                variant.getKeyFeatures()
         );
     }
 

@@ -2,22 +2,32 @@ import WishlistProductCard from "./WishlistProductCard";
 import { Skeleton } from "@mui/material";
 import NoWishlistItems from "./NoWishlistItems";
 import { WishlistProductCardSkeleton } from "./WishlistProductCard";
+import { useDispatch, useSelector } from "react-redux";
+import { useEffect } from "react";
+import { fetchWishlistItems } from "../../store/customer/wishlistSlice";
 
 const Wishlist = () => {
-  return false ? (
+  const { wishlistItems, loading } = useSelector((state) => state.wishlist);
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    dispatch(fetchWishlistItems());
+  }, [dispatch]);
+
+  return loading ? (
     <WishlistSkeleton />
-  ) : 1 === 0 ? (
+  ) : wishlistItems?.length === 0 ? (
     <NoWishlistItems />
   ) : (
     <div className=" px-4 py-8 lg:px-14 lg:py-12">
       <section>
         <h1 className="lg:text-[20px] text-[17px]">
-          <strong>My Wishlist</strong> {3} Items
+          <strong>My Wishlist</strong> {wishlistItems?.length} Items
         </h1>
 
         <div className="lg:pt-8 pt-5 grid grid-cols-2 md:grid-cols-4 xl:grid-cols-4 gap-4 lg:gap-8 gap-y-6">
-          {[1, 2, 3].map((item) => (
-            <WishlistProductCard item={item} />
+          {wishlistItems?.map((item) => (
+            <WishlistProductCard key={item.id} item={item} />
           ))}
         </div>
       </section>

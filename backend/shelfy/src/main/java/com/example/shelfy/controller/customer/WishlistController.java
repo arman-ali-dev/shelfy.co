@@ -1,6 +1,7 @@
 package com.example.shelfy.controller.customer;
 
 import com.example.shelfy.dto.request.AddItemToWishlistRequest;
+import com.example.shelfy.dto.request.RemoveItemToWishlistRequest;
 import com.example.shelfy.dto.response.WishlistItemResponse;
 import com.example.shelfy.service.WishlistService;
 import jakarta.validation.Valid;
@@ -19,15 +20,14 @@ public class WishlistController {
     private final WishlistService wishlistService;
 
     @PostMapping("/{productId}")
-    public ResponseEntity<WishlistItemResponse> addItemToWishlistHandler(
-            @PathVariable Long productId, @RequestBody @Valid AddItemToWishlistRequest request) {
-        WishlistItemResponse response = wishlistService.addItemToWishlist(productId, request);
+    public ResponseEntity<WishlistItemResponse> addItemToWishlistHandler(@PathVariable Long productId) {
+        WishlistItemResponse response = wishlistService.addItemToWishlist(productId);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
-    @DeleteMapping("/{wishlistItemId}")
-    public ResponseEntity<Void> removeItemFromWishlistHandler(@PathVariable Long wishlistItemId) {
-        wishlistService.removeItemFromWishlist(wishlistItemId);
+    @DeleteMapping("/{productId}")
+    public ResponseEntity<Void> removeItemFromWishlistHandler(@PathVariable Long productId) {
+        wishlistService.removeItemFromWishlist(productId);
         return ResponseEntity.noContent().build();
     }
 

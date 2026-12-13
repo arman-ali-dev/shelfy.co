@@ -17,6 +17,6 @@ public class VariantResponse {
     private Long stock;
     private String color;
     private String size;
-    private Map<String, String> specifications = new HashMap<>();
-    private Set<String> keyFeatures = new HashSet<>();
+    private Map<String, String> specifications;
+    private Set<String> keyFeatures;
 }

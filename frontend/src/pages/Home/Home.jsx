@@ -8,8 +8,22 @@ import premium from "../../assets/premium.png";
 import LaptopDealImage from "../../assets/laptop-deal.png";
 import Products from "./Product/Products";
 import { Link } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { useEffect } from "react";
+
+import { fetchBestSellerProducts } from "../../store/customer/productSlice";
 
 const Home = () => {
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    dispatch(fetchBestSellerProducts());
+  }, [dispatch]);
+
+  const { bestSellerProducts, bestSellerLoading } = useSelector(
+    (state) => state.product,
+  );
+
   return (
     <>
       <CategoryGrid />
@@ -88,7 +102,7 @@ const Home = () => {
         <div className="md:flex text-center md:text-left justify-between items-end lg:mb-10 mb-7">
           <div className="md:w-[80%] xl:w-auto">
             <h2 className="lg:text-[32px] md:text-[26px] text-[20px] font-semibold">
-              Top Products
+              Best Seller Products
             </h2>
             <p className="lg:text-[15px] md:text-[14px] text-[11px] md:w-[70%] lg:w-[70%] text-gray-700 ">
               Browse our carefully selected top picks, chosen to match your
@@ -96,7 +110,7 @@ const Home = () => {
             </p>
           </div>
         </div>
-        <Products />
+        <Products loading={bestSellerLoading} products={bestSellerProducts} />
       </section>
 
       <section className="bg-[#0E0E0E] py-10 xl:px-0 px-4 xl:my-26">
@@ -138,7 +152,7 @@ const Home = () => {
             </p>
           </div>
         </div>
-        <Products />
+        {/* <Products /> */}
       </section>
     </>
   );

@@ -5,9 +5,13 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 
-import ProductCard from "../Home/Product/ProductCard";
+import ProductCard, { ProductSkeletonCard } from "../Home/Product/ProductCard";
+import { useSelector } from "react-redux";
 
 const SimilarProduct = () => {
+  const { similarProducts, similarProductsLoading } = useSelector(
+    (state) => state.product,
+  );
   return (
     <div className="w-full">
       <Swiper
@@ -38,11 +42,17 @@ const SimilarProduct = () => {
           },
         }}
       >
-        {[1, 2, 3, 4, 5, 6].map((item) => (
-          <SwiperSlide key={item}>
-            <ProductCard />
-          </SwiperSlide>
-        ))}
+        {similarProductsLoading
+          ? Array.from({ length: 4 }).map((_, i) => (
+              <SwiperSlide key={i}>
+                <ProductSkeletonCard />
+              </SwiperSlide>
+            ))
+          : similarProducts?.map((p) => (
+              <SwiperSlide key={p.id}>
+                <ProductCard product={p} />
+              </SwiperSlide>
+            ))}
       </Swiper>
     </div>
   );

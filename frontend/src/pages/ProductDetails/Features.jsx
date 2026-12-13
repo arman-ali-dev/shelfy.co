@@ -1,11 +1,7 @@
 import React from "react";
 
-const Features = () => {
-  const keyFeatures = ["d;fkkdj", "ldfjis u"];
-  // First 5 features
+const Features = ({ keyFeatures }) => {
   const firstColumn = keyFeatures.slice(0, 6);
-
-  // Remaining features
   const secondColumn = keyFeatures.slice(6);
 
   return (

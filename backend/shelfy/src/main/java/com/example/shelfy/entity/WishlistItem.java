@@ -27,10 +27,6 @@ public class WishlistItem {
     @JoinColumn(name = "product_id")
     private Product product;
 
-    @ManyToOne(optional = false)
-    @JoinColumn(name = "variant_id")
-    private Variant variant;
-
     @CreationTimestamp
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
@@ -51,9 +47,8 @@ public class WishlistItem {
         return WishlistItem.class.hashCode();
     }
 
-    public WishlistItem(Wishlist wishlist, Product product, Variant variant) {
+    public WishlistItem(Wishlist wishlist, Product product) {
         this.wishlist = wishlist;
         this.product = product;
-        this.variant = variant;
     }
 }

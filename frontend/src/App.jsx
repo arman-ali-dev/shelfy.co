@@ -46,6 +46,7 @@ const App = () => {
       "/order-placed",
       "/reviews",
     ].includes(location.pathname) &&
+    !location.pathname.startsWith("/product-details") &&
     !location.pathname.startsWith("/account") &&
     !location.pathname.startsWith("/seller") &&
     !location.pathname.startsWith("/admin");
@@ -69,7 +70,10 @@ const App = () => {
 
       <Routes>
         <Route element={<Home />} path="/" />
-        <Route element={<ProductDetails />} path="/product-details" />
+        <Route
+          element={<ProductDetails />}
+          path="/product-details/:productId"
+        />
         <Route element={<Account />} path="/account/*" />
         <Route element={<Register />} path="/register" />
         <Route element={<Login />} path="/login" />

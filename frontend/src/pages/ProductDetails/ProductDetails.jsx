@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import StarIcon from "@mui/icons-material/Star";
 import { yellow } from "@mui/material/colors";
-import { Button, CircularProgress, Divider } from "@mui/material";
+import { Button, CircularProgress, Divider, Skeleton } from "@mui/material";
 import RemoveIcon from "@mui/icons-material/Remove";
 import AddIcon from "@mui/icons-material/Add";
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
@@ -12,16 +12,49 @@ import Details from "./Details";
 import Features from "./Features";
 import Reviews from "./Reviews";
 import SimilarProduct from "./SimilarProducts";
-
-const images = [
-  "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=600&q=80&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600&q=80&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=600&q=80&auto=format&fit=crop",
-];
+import { useParams } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import FavoriteIcon from "@mui/icons-material/Favorite";
+import {
+  checkIsProductInWishlist,
+  fetchProductDetails,
+  fetchSimilarProducts,
+} from "../../store/customer/productSlice";
+import ProductDetailsSkeleton from "./ProductDetailsSkeleton";
+import {
+  addItemToWishlist,
+  removeItemFromWishlist,
+} from "../../store/customer/wishlistSlice";
 
 const ProductDetails = () => {
+  const { productId } = useParams();
+  const {
+    productDetails,
+    productLoading,
+    isProductInWishlist,
+    isProductInWishlistLoading,
+  } = useSelector((state) => state.product);
+
+  // fetch product details
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    if (productId) {
+      dispatch(fetchProductDetails(productId));
+      dispatch(fetchSimilarProducts(productId));
+      dispatch(checkIsProductInWishlist(productId));
+    }
+  }, [productId, dispatch]);
+
+  const [currentVariantIndex, setCurrentVariantIndex] = useState(0);
   const [activeImage, setActiveImage] = useState(0);
+
+  const currentVariant = productDetails?.variants[currentVariantIndex];
+
+  const handleChangeVariant = (idx) => {
+    setActiveImage(0);
+    setCurrentVariantIndex(idx);
+  };
 
   const handleChangeActiveImage = (value) => {
     setActiveImage(value);
@@ -32,16 +65,31 @@ const ProductDetails = () => {
   const handleChangeActiveTab = (tab) => {
     setActiveTab(tab);
   };
+
+  const [quantity, setQuantity] = useState(1);
+
+  // wishlist
+
+  const { addItemId, removeItemId } = useSelector((state) => state.wishlist);
+
+  const handleAddItemToWishlist = () => {
+    dispatch(addItemToWishlist(productId));
+  };
+
+  const handleRemoveItemFromWishlist = () => {
+    dispatch(removeItemFromWishlist(productId));
+  };
+
   return (
     <>
       <div className="px-4 lg:px-14 lg:pt-10 pt-5">
-        {false ? (
+        {productLoading ? (
           <ProductDetailsSkeleton />
         ) : (
           <div className="grid  grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-10">
             <section className="flex flex-col md:flex-row gap-5">
               <div className="w-full md:w-[15%] flex md:flex-col gap-3">
-                {images.map((elem, index) => (
+                {currentVariant?.images.map((elem, index) => (
                   <img
                     onClick={() => handleChangeActiveImage(index)}
                     className="md:w-22.5 w-[25%] h-17.5 lg:h-27.5 object-cover object-top cursor-pointer rounded-md"
@@ -53,7 +101,7 @@ const ProductDetails = () => {
               <div className="w-full  md:w-[85%]">
                 <img
                   className="w-full lg:h-150 h-92.5 object-center object-cover  rounded-md"
-                  src={images[activeImage]}
+                  src={currentVariant?.images[activeImage]}
                   alt=""
                 />
               </div>
@@ -61,15 +109,13 @@ const ProductDetails = () => {
 
             <section>
               <h1 className="font-bold md:text-lg text-md ">
-                Lorem ipsum dolor sit amet consectetur adipisicing.
+                {productDetails?.name}
               </h1>
 
               <p className="text-gray-500 lg:text-[14px] md:text-[14px] text-[12px]">
-                Lorem ipsum dolor, sit amet consectetur adipisicing elit.
-                Explicabo beatae praesentium alias sunt ipsum! Porro officiis
-                maiores molestias veritatis corporis facere error? Iusto ducimus
-                aut, quis dolorum, quos modi consequuntur expedita iste
-                corporis, rerum unde!
+                {productDetails?.description?.length > 150
+                  ? productDetails?.description.slice(0, 150) + "..."
+                  : productDetails?.description}
               </p>
 
               <div className="flex justify-between items-center py-2 rounded-sm border border-gray-300 w-37.5 lg:w-45 px-3 mt-3 lg:mt-5">
@@ -90,9 +136,15 @@ const ProductDetails = () => {
 
               <div>
                 <div className="price flex items-center gap-3 lg:mt-5 mt-3 text-[14px] md:text-md lg:text-xl">
-                  <span className="font-sans text-gray-800">₹ 599</span>
-                  <span className="line-through text-gray-400">₹ 699</span>
-                  <span className=" font-semibold">{Math.floor(10)}%</span>
+                  <span className="font-sans text-gray-800">
+                    ₹ {currentVariant?.sellingPrice}
+                  </span>
+                  <span className="line-through text-gray-400">
+                    ₹ {currentVariant?.mrpPrice}
+                  </span>
+                  <span className=" font-semibold">
+                    {Math.floor(currentVariant?.discount)}%
+                  </span>
                 </div>
 
                 <p className="lg:text-sm md:text-[14px] text-[12px]">
@@ -102,11 +154,23 @@ const ProductDetails = () => {
 
               <div class="mt-4">
                 <p class="lg:text-[15px] text-[13px] font-medium">
-                  Color:  black
+                  Color:  {currentVariant?.color}
                 </p>
 
                 <ul class="mt-2 flex gap-2">
-                  <li class="lg:w-8 w-8 bg-black cursor-pointer lg:h-8 h-6 activeColor rounded-full inline-block"></li>
+                  {productDetails?.variants?.map((elem, idx) => (
+                    <li
+                      key={idx}
+                      onClick={() => handleChangeVariant(idx)}
+                      style={{ background: elem?.color?.toLowerCase() }}
+                      class={`lg:w-8 w-6 ${
+                        elem?.color?.toLowerCase() == "white" &&
+                        "border-gray-300 border"
+                      }  cursor-pointer  lg:h-8 h-6  ${
+                        currentVariant?.color == elem?.color && "activeColor"
+                      } rounded-full inline-block`}
+                    ></li>
+                  ))}
                 </ul>
               </div>
 
@@ -114,21 +178,30 @@ const ProductDetails = () => {
                 <p class="lg:text-[15px] text-[13px] font-medium">Size:</p>
 
                 <ul class="flex flex-wrap mt-2 gap-2">
-                  <li>
-                    <Button
-                      variant="outlined"
-                      sx={{
-                        color: "white",
-                        background: "black",
-                        borderColor: "#000",
-                      }}
-                      className={`border rounded-md lg:px-7 px-4 py-2 `}
-                    >
-                      <span className="font-medium lg:text-[14px] text-[12px]">
-                        XL
-                      </span>
-                    </Button>
-                  </li>
+                  {productDetails?.variants?.map((elem, idx) => (
+                    <li key={idx}>
+                      <Button
+                        onClick={() => {
+                          handleChangeVariant(idx);
+                        }}
+                        variant="outlined"
+                        sx={{
+                          color:
+                            elem?.size == currentVariant?.size
+                              ? "white"
+                              : "black",
+                          background:
+                            elem?.size == currentVariant?.size && "black",
+                          borderColor: "#000",
+                        }}
+                        className={`border rounded-md lg:px-7 px-4 py-2 `}
+                      >
+                        <span className="font-medium lg:text-[14px] text-[12px]">
+                          {elem?.size}
+                        </span>
+                      </Button>
+                    </li>
+                  ))}
                 </ul>
               </div>
 
@@ -140,17 +213,21 @@ const ProductDetails = () => {
                 <div className="flex gap-4">
                   <div className="flex lg:py-2 py-1 px-3 border-gray-300 border rounded-sm items-center gap-2 min-w-30 lg:min-w-35 justify-between">
                     <button
-                      disabled={false}
+                      onClick={() => setQuantity(quantity - 1)}
+                      disabled={quantity === 1}
                       className={`${
-                        true
+                        quantity === 1
                           ? "cursor-not-allowed opacity-50"
                           : "cursor-pointer opacity-100"
                       }`}
                     >
                       <RemoveIcon sx={{ color: "black", fontSize: 16 }} />
                     </button>
-                    <span className="lg:text-[16px] text-[13px]">1</span>
+                    <span className="lg:text-[16px] text-[13px]">
+                      {quantity}
+                    </span>
                     <button
+                      onClick={() => setQuantity(quantity + 1)}
                       disabled={false}
                       className={`${
                         false
@@ -163,6 +240,16 @@ const ProductDetails = () => {
                   </div>
 
                   <Button
+                    onClick={
+                      isProductInWishlist
+                        ? handleRemoveItemFromWishlist
+                        : handleAddItemToWishlist
+                    }
+                    disabled={
+                      isProductInWishlistLoading ||
+                      productId === addItemId ||
+                      productId === removeItemId
+                    }
                     variant="outlined"
                     className="border-gray-300! text-black! capitalize!"
                     sx={{
@@ -170,9 +257,17 @@ const ProductDetails = () => {
                       px: 2,
                     }}
                   >
-                    <FavoriteBorderIcon
-                      sx={{ fontSize: { xs: "17px", lg: "19px" } }}
-                    />
+                    {productId === addItemId || productId === removeItemId ? (
+                      <CircularProgress size={13} color="black" />
+                    ) : isProductInWishlist ? (
+                      <FavoriteIcon
+                        sx={{ fontSize: { xs: "17px", lg: "19px" } }}
+                      />
+                    ) : (
+                      <FavoriteBorderIcon
+                        sx={{ fontSize: { xs: "17px", lg: "19px" } }}
+                      />
+                    )}
                   </Button>
                 </div>
               </div>
@@ -256,39 +351,65 @@ const ProductDetails = () => {
           </div>
         )}
 
-        <div class="bg-black backdrop-blur mt-10 px-2 flex justify-between  py-2 rounded-sm">
-          <span
-            onClick={() => handleChangeActiveTab("details")}
-            class={`
-              ${activeTab == "details" && "bg-[#FFFFFF] text-black!"}
-              lg:px-20 px-8 inline-block  cursor-pointer  rounded-sm py-1.5 text-white  lg:text-[14px] text-[12px] font-medium `}
-          >
-            Details
-          </span>
-          <span
-            onClick={() => handleChangeActiveTab("features")}
-            class={`
-              ${activeTab == "features" && "bg-[#FFFFFF] text-black!"}
-              lg:px-20 px-8 inline-block  cursor-pointer  rounded-sm py-1.5 text-white  lg:text-[14px] text-[12px] font-medium `}
-          >
-            Features
-          </span>
-          <span
-            onClick={() => handleChangeActiveTab("reviews")}
-            class={`
-              ${activeTab == "reviews" && "bg-[#FFFFFF] text-black!"}
-              lg:px-20 px-8 inline-block  cursor-pointer  rounded-sm py-1.5 text-white  lg:text-[14px] text-[12px] font-medium `}
-          >
-            Reviews
-          </span>
-        </div>
+        {productLoading ? (
+          <div className="mt-10">
+            <div className="flex justify-between bg-gray-100 backdrop-blur px-2 py-2 rounded-sm">
+              <Skeleton
+                variant="rectangular"
+                className="rounded-sm"
+                sx={{ width: { xs: 80, md: 150 }, height: 32 }}
+              />
+            </div>
 
-        {activeTab == "details" ? (
-          <Details />
-        ) : activeTab == "features" ? (
-          <Features />
+            <div className="mt-6 bg-white rounded-md p-4 border border-gray-200 w-full">
+              <div className="mt-4 space-y-3">
+                <Skeleton variant="text" sx={{ width: "85%", height: 22 }} />
+                <Skeleton variant="text" sx={{ width: "95%", height: 20 }} />
+                <Skeleton variant="text" sx={{ width: "75%", height: 20 }} />
+                <Skeleton variant="text" sx={{ width: "90%", height: 20 }} />
+              </div>
+            </div>
+          </div>
         ) : (
-          <Reviews />
+          <>
+            <div class="bg-black backdrop-blur mt-10 px-2 flex justify-between  py-2 rounded-sm">
+              <span
+                onClick={() => handleChangeActiveTab("details")}
+                class={`
+              ${activeTab == "details" && "bg-[#FFFFFF] !text-[#000]"}
+              lg:px-20 px-8 inline-block  cursor-pointer  rounded-sm py-1.5 text-white  lg:text-[14px] text-[12px] font-medium `}
+              >
+                Details
+              </span>
+              <span
+                onClick={() => handleChangeActiveTab("features")}
+                class={`
+              ${activeTab == "features" && "bg-[#FFFFFF] !text-[#000]"}
+              lg:px-20 px-8 inline-block  cursor-pointer  rounded-sm py-1.5 text-white  lg:text-[14px] text-[12px] font-medium `}
+              >
+                Features
+              </span>
+              <span
+                onClick={() => handleChangeActiveTab("reviews")}
+                class={`
+              ${activeTab == "reviews" && "bg-[#FFFFFF] !text-[#000]"}
+              lg:px-20 px-8 inline-block  cursor-pointer  rounded-sm py-1.5 text-white  lg:text-[14px] text-[12px] font-medium `}
+              >
+                Reviews
+              </span>
+            </div>
+
+            {activeTab == "details" ? (
+              <Details
+                specifications={currentVariant?.specifications}
+                description={productDetails?.description}
+              />
+            ) : activeTab == "features" ? (
+              <Features keyFeatures={currentVariant?.keyFeatures} />
+            ) : (
+              <Reviews productId={productId} />
+            )}
+          </>
         )}
 
         <div className="lg:my-20 my-16">

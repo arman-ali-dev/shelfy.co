@@ -1,11 +1,14 @@
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Navigation } from "swiper/modules";
-import ProductCard from "./ProductCard";
+import ProductCard, { ProductSkeletonCard } from "./ProductCard";
 
 import "swiper/css";
 import "swiper/css/navigation";
 
-const Products = () => {
+const Products = ({ products, loading }) => {
+  const firstRow = products?.slice(0, 6);
+  const secondRow = products?.slice(6);
+
   return (
     <>
       <Swiper
@@ -20,11 +23,17 @@ const Products = () => {
           1024: { slidesPerView: 3.5, spaceBetween: 30 },
         }}
       >
-        {[1, 2, 3, 4]?.map((p) => (
-          <SwiperSlide key={p.id}>
-            <ProductCard product={p} />
-          </SwiperSlide>
-        ))}
+        {loading
+          ? Array.from({ length: 4 }).map((_, i) => (
+              <SwiperSlide key={i}>
+                <ProductSkeletonCard />
+              </SwiperSlide>
+            ))
+          : firstRow?.map((p) => (
+              <SwiperSlide key={p.id}>
+                <ProductCard product={p} />
+              </SwiperSlide>
+            ))}
       </Swiper>
       <div className="mt-10"></div>
       <Swiper
@@ -39,11 +48,17 @@ const Products = () => {
           1024: { slidesPerView: 3.5, spaceBetween: 30 },
         }}
       >
-        {[1, 2, 3, 4]?.map((p) => (
-          <SwiperSlide key={p.id}>
-            <ProductCard product={p} />
-          </SwiperSlide>
-        ))}
+        {loading
+          ? Array.from({ length: 4 }).map((_, i) => (
+              <SwiperSlide key={i}>
+                <ProductSkeletonCard />
+              </SwiperSlide>
+            ))
+          : secondRow?.map((p) => (
+              <SwiperSlide key={p.id}>
+                <ProductCard product={p} />
+              </SwiperSlide>
+            ))}
       </Swiper>
     </>
   );

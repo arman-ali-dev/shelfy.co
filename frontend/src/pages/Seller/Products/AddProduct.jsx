@@ -84,7 +84,7 @@ const AddProduct = () => {
       name: "",
       description: "",
       categoryId: "",
-      isBestSeller: false,
+      bestSeller: false,
       variants: [emptyVariant],
     },
   });
@@ -597,7 +597,7 @@ const AddProduct = () => {
           <p className="font-medium mb-2">Product Type</p>
 
           <label className="flex items-center gap-2 mt-2 cursor-pointer">
-            <input type="checkbox" {...register("isBestSeller")} />
+            <input type="checkbox" {...register("bestSeller")} />
             Best Seller
           </label>
         </div>
