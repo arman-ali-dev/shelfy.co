@@ -218,7 +218,7 @@ public class CartServiceImpl implements CartService {
                         .stream()
                         .map(this::mapToCartItemResponse)
                         .toList(),
-                cart.getTotalPrice(),
+                cart.getSubTotalPrice(),
                 cart.getTotalPrice(),
                 cart.getDiscount()
         );

@@ -26,7 +26,7 @@ public class Address {
     @Column(nullable = false, length = 100)
     private String name;
 
-    @Column(nullable = false, unique = true, length = 10)
+    @Column(nullable = false, length = 10)
     private String phoneNumber;
 
     @Column(nullable = false, length = 50)

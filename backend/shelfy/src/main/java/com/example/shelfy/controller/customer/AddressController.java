@@ -3,7 +3,6 @@ package com.example.shelfy.controller.customer;
 import com.example.shelfy.dto.request.CreateAddressRequest;
 import com.example.shelfy.dto.request.UpdateAddressRequest;
 import com.example.shelfy.dto.response.AddressResponse;
-import com.example.shelfy.repository.AddressRepository;
 import com.example.shelfy.service.AddressService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
