@@ -9,31 +9,11 @@ import EditAddressForm from "./EditAddressForm";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchAddresses } from "../../../store/customer/addressSlice";
 
-const style = {
-  position: "absolute",
-  top: "50%",
-  left: "50%",
-  transform: "translate(-50%, -50%)",
-  width: { xs: "100%", md: 500 },
-  bgcolor: "background.paper",
-  boxShadow: 24,
-  p: { xs: 3, lg: 4 },
-  borderRadius: "8px",
-};
-
 const Address = () => {
   const [openAddAddressForm, setOpenAddAddressForm] = useState(false);
 
-  const [openEditAddressForm, setOpenEditAddressForm] = useState(false);
-
   const handleOpenAddAddressForm = () => setOpenAddAddressForm(true);
   const handleCloseAddAddressForm = () => setOpenAddAddressForm(false);
-
-  const handleCloseEditAddressForm = () => setOpenEditAddressForm(false);
-
-  const handleOpenEditAddressForm = () => {
-    setOpenEditAddressForm(true);
-  };
 
   const { addresses, loading } = useSelector((state) => state.address);
   const dispatch = useDispatch();
@@ -69,25 +49,27 @@ const Address = () => {
         ) : (
           <div className="space-y-3">
             {addresses.map((address) => (
-              <AddressCard
-                key={address.id}
-                address={address}
-                handleOpenEditAddressForm={handleOpenEditAddressForm}
-              />
+              <AddressCard key={address.id} address={address} />
             ))}
           </div>
         )}
       </div>
 
       <Modal open={openAddAddressForm} onClose={handleCloseAddAddressForm}>
-        <Box sx={style}>
+        <Box
+          sx={{
+            position: "absolute",
+            top: "50%",
+            left: "50%",
+            transform: "translate(-50%, -50%)",
+            width: { xs: "100%", md: 500 },
+            bgcolor: "background.paper",
+            boxShadow: 24,
+            p: { xs: 3, lg: 4 },
+            borderRadius: "8px",
+          }}
+        >
           <AddressForm handleClose={handleCloseAddAddressForm} />
-        </Box>
-      </Modal>
-
-      <Modal open={openEditAddressForm} onClose={handleCloseEditAddressForm}>
-        <Box sx={style}>
-          <EditAddressForm />
         </Box>
       </Modal>
     </>

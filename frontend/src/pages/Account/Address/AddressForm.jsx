@@ -187,6 +187,7 @@ const AddressForm = ({ handleClose }) => {
 
           <div>
             <Button
+              disabled={addLoading}
               type="submit"
               variant="contained"
               sx={{

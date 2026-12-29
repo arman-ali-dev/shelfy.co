@@ -1,6 +1,7 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import {
   addAddressApi,
+  editAddressApi,
   fetchAddressesApi,
   removeAddressApi,
 } from "../../services/customer/addressService";
@@ -10,8 +11,8 @@ const initialState = {
   loading: false,
 
   addLoading: false,
-
   deletedId: null,
+  editLoading: false,
 };
 
 export const addAddress = createAsyncThunk(
@@ -101,6 +102,33 @@ export const removeAddress = createAsyncThunk(
   },
 );
 
+export const editAddress = createAsyncThunk(
+  "address/edit",
+  async ({ id, data }, { rejectWithValue }) => {
+    try {
+      const res = await editAddressApi(id, data);
+      return res;
+    } catch (err) {
+      let message = "Unexpected error occurred";
+
+      if (err.response) {
+        const status = err.response.status;
+        const serverMsg = err.response.data?.message;
+
+        if (status >= 500) {
+          message = "Server error, please try later";
+        } else {
+          message = serverMsg || "Something went wrong";
+        }
+      } else if (err.request) {
+        message = "Cannot reach server. Check your internet or try later";
+      }
+
+      return rejectWithValue(message);
+    }
+  },
+);
+
 const addressSlice = createSlice({
   name: "address",
   initialState,
@@ -140,6 +168,19 @@ const addressSlice = createSlice({
       })
       .addCase(removeAddress.rejected, (state, _) => {
         state.deletedId = null;
+      })
+
+      .addCase(editAddress.pending, (state, action) => {
+        state.editLoading = true;
+      })
+      .addCase(editAddress.fulfilled, (state, action) => {
+        state.editLoading = false;
+        state.addresses = state.addresses.map((item) =>
+          item.id == action.payload.id ? action.payload : item,
+        );
+      })
+      .addCase(editAddress.rejected, (state, _) => {
+        state.editLoading = false;
       });
   },
 });

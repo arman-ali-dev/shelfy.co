@@ -13,3 +13,8 @@ export const fetchAddressesApi = async () => {
 export const removeAddressApi = async (id) => {
   const response = await api.delete(`/api/addresses/${id}`);
 };
+
+export const editAddressApi = async (id, data) => {
+  const response = await api.put(`/api/addresses/${id}`, data);
+  return response.data;
+};

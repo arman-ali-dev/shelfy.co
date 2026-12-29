@@ -1,6 +1,14 @@
 import { Radio, Skeleton } from "@mui/material";
+import { useDispatch, useSelector } from "react-redux";
+import { removeAddress } from "../../store/customer/addressSlice";
 
 const AddressCard = () => {
+  const { deletedId } = useSelector((state) => state.address);
+  const dispatch = useDispatch();
+
+  const handleDeleteCartItem = () => {
+    dispatch(removeAddress(item.id));
+  };
   return (
     <>
       <div
