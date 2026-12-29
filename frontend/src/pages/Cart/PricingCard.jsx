@@ -1,17 +1,21 @@
 import { Divider, Skeleton } from "@mui/material";
+import { useSelector } from "react-redux";
 
 const PricingCard = () => {
+  const { totalPrice, subTotalPrice, discount } = useSelector(
+    (state) => state.cart,
+  );
   return (
     <>
       <div>
         <div className=" text-gray-500 space-y-3 py-3 px-5 lg:text-[16px] text-[14px]">
           <div className="flex justify-between items-center">
             <span>Subtotal</span>
-            <span>₹999</span>
+            <span>₹{totalPrice}</span>
           </div>
           <div className="flex justify-between items-center">
             <span>Discount</span>
-            <span>₹50%</span>
+            <span>₹{Math.floor(discount)}%</span>
           </div>
           <div className="flex justify-between items-center">
             <span>Shipping</span>
@@ -27,7 +31,7 @@ const PricingCard = () => {
         <div className="font-semibold space-y-3 py-3 px-5">
           <div className="flex justify-between items-center lg:text-[16px] text-[14px]">
             <span>Total</span>
-            <span>₹499</span>
+            <span>₹{subTotalPrice}</span>
           </div>
         </div>
       </div>

@@ -2,28 +2,32 @@ import { CircularProgress, Divider, IconButton, Skeleton } from "@mui/material";
 import RemoveIcon from "@mui/icons-material/Remove";
 import AddIcon from "@mui/icons-material/Add";
 import CloseIcon from "@mui/icons-material/Close";
+import { useDispatch, useSelector } from "react-redux";
+import { useState } from "react";
+import {
+  removeItemFromCart,
+  updateCartItem,
+} from "../../store/customer/cartSlice";
 
-const item = {
-  id: 1,
-  name: "Nike Air Zoom Running Sneakers For Men",
-  description:
-    "Lightweight breathable running shoes with cushioned sole and strong grip for daily training and casual wear",
-  variants: [
-    {
-      sellingPrice: 2499,
-      mrpPrice: 4999,
-      discount: 50,
-      images: [
-        "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=600&q=80&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600&q=80&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=600&q=80&auto=format&fit=crop",
-      ],
-    },
-  ],
-};
+const CartItem = ({ item }) => {
+  const { updatedCartItemId, deletedItemId } = useSelector(
+    (state) => state.cart,
+  );
+  const dispatch = useDispatch();
 
-const CartItem = () => {
+  const handleUpdateQuantity = (itemId, newQty) => {
+    dispatch(
+      updateCartItem({
+        id: itemId,
+        data: { quantity: newQty },
+      }),
+    );
+  };
+
+  const handleDeleteCartItem = () => {
+    dispatch(removeItemFromCart(item.id));
+  };
+
   return (
     <>
       <div className="border rounded-md relative border-gray-300">
@@ -31,29 +35,31 @@ const CartItem = () => {
           <div>
             <img
               className="lg:w-25 w-30 h-22.5 object-cover object-top lg:h-33.75 rounded-md"
-              src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80&auto=format&fit=crop"
+              src={item.variant.images[0]}
               alt=""
             />
           </div>
           <div className="lg:space-y-2 space-y-1">
             <h1 className="font-semibold text-[12px] lg:text-[17px]">
-              {item?.name}
+              {item.productName}
             </h1>
 
             <p className="text-gray-600 font-medium text-[10px] lg:text-sm">
-              {item?.description?.split(" ").slice(0, 11).join(" ") + " ..."}
+              {item.productDescription?.split(" ").slice(0, 11).join(" ")}
+              {item.productDescription?.split(" ").slice(0, 11).length > 11 &&
+                " ..."}
             </p>
 
             <p className="text-gray-500 text-[10px] lg:text-xs">
-              Color: {item?.variants?.color}
+              Color: {item.variant.color}
             </p>
 
             <p className="text-gray-500 text-[10px] lg:text-xs">
-              Size: {item?.variants?.size}
+              Size: {item.variant.size}
             </p>
 
             <p className="lg:text-sm text-[11px] text-gray-500 mt-1">
-              <strong>Quantity: </strong> {item?.quantity}
+              <strong>Quantity: </strong> {item.quantity}
             </p>
           </div>
 
@@ -63,24 +69,28 @@ const CartItem = () => {
         <div className="lg:px-5 px-3 lg:py-2 py-1.5 flex justify-between items-center w-full border-t border-gray-300">
           <div className="flex items-center gap-2 w-21.5 lg:w-35 justify-between">
             <button
+              onClick={() => handleUpdateQuantity(item.id, item.quantity - 1)}
               className={
                 `cursor-pointer ` +
-                (false || true
+                (updatedCartItemId === item.id || item.quantity < 2
                   ? "text-gray-400 cursor-not-allowed"
                   : "text-black")
               }
             >
-              {false ? (
+              {updatedCartItemId === item.id ? (
                 <CircularProgress color="black" size={12} />
               ) : (
                 <RemoveIcon sx={{ fontSize: 18 }} />
               )}
             </button>
 
-            <span className="lg:text-[16px] text-[14px]">2</span>
+            <span className="lg:text-[16px] text-[14px]">{item.quantity}</span>
 
-            <button className="cursor-pointer">
-              {false ? (
+            <button
+              onClick={() => handleUpdateQuantity(item.id, item.quantity + 1)}
+              className="cursor-pointer"
+            >
+              {updatedCartItemId === item.id ? (
                 <CircularProgress color="black" size={12} />
               ) : (
                 <AddIcon sx={{ fontSize: 18 }} />
@@ -90,14 +100,17 @@ const CartItem = () => {
 
           <div>
             <p className="text-gray-700 font-medium lg:text-[16px] text-[14px]">
-              ₹1999
+              ₹{item.totalPrice}
             </p>
           </div>
         </div>
 
         <div className="absolute top-0 lg:top-2 right-1 lg:right-3">
-          <IconButton>
-            {false ? (
+          <IconButton
+            disabled={deletedItemId === item.id}
+            onClick={handleDeleteCartItem}
+          >
+            {deletedItemId === item.id ? (
               <CircularProgress size={12} color="black" />
             ) : (
               <CloseIcon color="black" sx={{ fontSize: 20, color: "black" }} />

@@ -176,6 +176,16 @@ const productSlice = createSlice({
     setIsProductInWishlist: (state, action) => {
       state.isProductInWishlist = action.payload;
     },
+    clearSimilarProducts: (state, _) => {
+      state.similarProducts = [];
+    },
+
+    clearProductDetails: (state, _) => {
+      state.productDetails = null;
+    },
+    clearIsProductInWishlist: (state, _) => {
+      state.isProductInWishlist = false;
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -237,4 +247,9 @@ const productSlice = createSlice({
 });
 
 export default productSlice.reducer;
-export const { setIsProductInWishlist } = productSlice.actions;
+export const {
+  setIsProductInWishlist,
+  clearIsProductInWishlist,
+  clearProductDetails,
+  clearSimilarProducts,
+} = productSlice.actions;

@@ -1,7 +1,14 @@
 import { useEffect, useState } from "react";
 import StarIcon from "@mui/icons-material/Star";
 import { yellow } from "@mui/material/colors";
-import { Button, CircularProgress, Divider, Skeleton } from "@mui/material";
+import {
+  Alert,
+  Button,
+  CircularProgress,
+  Divider,
+  Skeleton,
+  Snackbar,
+} from "@mui/material";
 import RemoveIcon from "@mui/icons-material/Remove";
 import AddIcon from "@mui/icons-material/Add";
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
@@ -17,6 +24,9 @@ import { useDispatch, useSelector } from "react-redux";
 import FavoriteIcon from "@mui/icons-material/Favorite";
 import {
   checkIsProductInWishlist,
+  clearIsProductInWishlist,
+  clearProductDetails,
+  clearSimilarProducts,
   fetchProductDetails,
   fetchSimilarProducts,
 } from "../../store/customer/productSlice";
@@ -25,6 +35,7 @@ import {
   addItemToWishlist,
   removeItemFromWishlist,
 } from "../../store/customer/wishlistSlice";
+import { addItemToCart } from "../../store/customer/cartSlice";
 
 const ProductDetails = () => {
   const { productId } = useParams();
@@ -44,6 +55,12 @@ const ProductDetails = () => {
       dispatch(fetchSimilarProducts(productId));
       dispatch(checkIsProductInWishlist(productId));
     }
+
+    () => {
+      dispatch(clearProductDetails());
+      dispatch(clearIsProductInWishlist());
+      dispatch(clearSimilarProducts());
+    };
   }, [productId, dispatch]);
 
   const [currentVariantIndex, setCurrentVariantIndex] = useState(0);
@@ -78,6 +95,40 @@ const ProductDetails = () => {
 
   const handleRemoveItemFromWishlist = () => {
     dispatch(removeItemFromWishlist(productId));
+  };
+
+  // add to cart
+
+  const [openSnack, setOpenSnack] = useState(false);
+  const [snackMessage, setSnackMessage] = useState("");
+  const [snackType, setSnackType] = useState("success");
+
+  const { addLoading } = useSelector((state) => state.cart);
+
+  const handleAddToCart = async () => {
+    if (quantity <= 0 || !productId || !currentVariant) {
+      return;
+    }
+
+    try {
+      await dispatch(
+        addItemToCart({
+          id: productId,
+          data: {
+            variantId: currentVariant.id,
+            quantity,
+          },
+        }),
+      ).unwrap();
+
+      setSnackType("success");
+      setSnackMessage("Item added to cart");
+      setOpenSnack(true);
+    } catch (err) {
+      setSnackType("error");
+      setSnackMessage(err);
+      setOpenSnack(true);
+    }
   };
 
   return (
@@ -288,6 +339,7 @@ const ProductDetails = () => {
                 </Button>
 
                 <Button
+                  onClick={handleAddToCart}
                   fullWidth
                   className="border-gray-300! text-black! capitalize!"
                   variant="outlined"
@@ -295,9 +347,9 @@ const ProductDetails = () => {
                     py: { xs: "8px", md: "10px" },
                     px: 2,
                   }}
-                  disabled={false}
+                  disabled={addLoading}
                 >
-                  {false ? (
+                  {addLoading ? (
                     <CircularProgress color="white" size={15} />
                   ) : (
                     <span className="font-medium lg:text-[16px] text-[13px]">
@@ -376,7 +428,7 @@ const ProductDetails = () => {
               <span
                 onClick={() => handleChangeActiveTab("details")}
                 class={`
-              ${activeTab == "details" && "bg-[#FFFFFF] !text-[#000]"}
+              ${activeTab == "details" && "bg-[#FFFFFF] text-black!"}
               lg:px-20 px-8 inline-block  cursor-pointer  rounded-sm py-1.5 text-white  lg:text-[14px] text-[12px] font-medium `}
               >
                 Details
@@ -384,7 +436,7 @@ const ProductDetails = () => {
               <span
                 onClick={() => handleChangeActiveTab("features")}
                 class={`
-              ${activeTab == "features" && "bg-[#FFFFFF] !text-[#000]"}
+              ${activeTab == "features" && "bg-[#FFFFFF] text-black!"}
               lg:px-20 px-8 inline-block  cursor-pointer  rounded-sm py-1.5 text-white  lg:text-[14px] text-[12px] font-medium `}
               >
                 Features
@@ -392,7 +444,7 @@ const ProductDetails = () => {
               <span
                 onClick={() => handleChangeActiveTab("reviews")}
                 class={`
-              ${activeTab == "reviews" && "bg-[#FFFFFF] !text-[#000]"}
+              ${activeTab == "reviews" && "bg-[#FFFFFF] text-black!"}
               lg:px-20 px-8 inline-block  cursor-pointer  rounded-sm py-1.5 text-white  lg:text-[14px] text-[12px] font-medium `}
               >
                 Reviews
@@ -421,6 +473,17 @@ const ProductDetails = () => {
           </div>
         </div>
       </div>
+
+      <Snackbar
+        open={openSnack}
+        autoHideDuration={3000}
+        onClose={() => setOpenSnack(false)}
+        anchorOrigin={{ vertical: "top", horizontal: "right" }}
+      >
+        <Alert severity={snackType} sx={{ width: "100%", fontSize: "13px" }}>
+          {snackMessage}
+        </Alert>
+      </Snackbar>
     </>
   );
 };

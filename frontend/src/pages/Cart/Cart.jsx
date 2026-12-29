@@ -13,18 +13,28 @@ import PricingCard from "./PricingCard";
 import EmptyCart from "./EmptyCart";
 import { CartItemSkeleton } from "./CartItem";
 import { PricingCardSkeleton } from "./PricingCard";
+import { useDispatch, useSelector } from "react-redux";
+import { useEffect } from "react";
+import { fetchCart } from "../../store/customer/cartSlice";
 
 const Cart = () => {
-  return false ? (
+  const dispatch = useDispatch();
+  const { loading, cartItems } = useSelector((state) => state.cart);
+
+  useEffect(() => {
+    dispatch(fetchCart());
+  }, [dispatch]);
+
+  return loading ? (
     <CartSkeleton />
-  ) : 1 === 0 ? (
+  ) : cartItems?.length === 0 ? (
     <EmptyCart />
   ) : (
     <div className="lg:py-12 py-6 px-4 lg:px-14 min-h-screen">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
         <div className="cartItemSection md:col-span-2 space-y-3">
-          {[1, 2]?.map((elem) => (
-            <CartItem key={elem.id} item={elem} />
+          {cartItems?.map((item) => (
+            <CartItem key={item.id} item={item} />
           ))}
         </div>
 

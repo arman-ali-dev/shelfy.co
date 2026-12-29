@@ -1,31 +1,36 @@
 import WishlistProductCard from "../../Wishlist/WishlistProductCard";
 import { Skeleton } from "@mui/material";
 import NoWishlistItems from "../../Wishlist/NoWishlistItems";
+import { useSelector } from "react-redux";
 
 const Wishlist = () => {
+  const { wishlistItems, loading } = useSelector((state) => state.wishlist);
+
   return (
     <>
       <div>
         <section>
           <>
-            {false ? (
+            {loading ? (
               <div className="pb-3">
                 <Skeleton height={28} width="40%" />
               </div>
+            ) : wishlistItems.length === 0 ? (
+              ""
             ) : (
               <h1 className="lg:text-[20px] text-[17px]">
-                <strong>My Wishlist</strong> 2 Items
+                <strong>My Wishlist</strong> Items
               </h1>
             )}
           </>
 
-          {false ? (
+          {loading ? (
             <WishlistSkeleton count={8} />
-          ) : false ? (
+          ) : wishlistItems.length === 0 ? (
             <NoWishlistItems />
           ) : (
             <div className="lg:pt-8 pt-5 grid grid-cols-2 md:grid-cols-4 xl:grid-cols-4 gap-4 lg:gap-8 gap-y-6">
-              {[1, 2, 3]?.map((item) => (
+              {wishlistItems?.map((item) => (
                 <WishlistProductCard key={item.id} item={item} />
               ))}
             </div>

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import AddressCard from "./AddressCard";
 import Button from "@mui/material/Button";
 import AddIcon from "@mui/icons-material/Add";
@@ -6,6 +6,8 @@ import { Box, Modal, Skeleton } from "@mui/material";
 import NoAddressFound from "./NoAddressFound";
 import AddressForm from "./AddressForm";
 import EditAddressForm from "./EditAddressForm";
+import { useDispatch, useSelector } from "react-redux";
+import { fetchAddresses } from "../../../store/customer/addressSlice";
 
 const style = {
   position: "absolute",
@@ -33,6 +35,13 @@ const Address = () => {
     setOpenEditAddressForm(true);
   };
 
+  const { addresses, loading } = useSelector((state) => state.address);
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    dispatch(fetchAddresses());
+  }, [dispatch]);
+
   return (
     <>
       <div>
@@ -53,13 +62,13 @@ const Address = () => {
           </Button>
         </div>
 
-        {false ? (
+        {loading ? (
           <AddressListSkeleton />
-        ) : 1 === 0 ? (
+        ) : addresses.length === 0 ? (
           <NoAddressFound />
         ) : (
           <div className="space-y-3">
-            {[1, 2, 3].map((address) => (
+            {addresses.map((address) => (
               <AddressCard
                 key={address.id}
                 address={address}
@@ -72,7 +81,7 @@ const Address = () => {
 
       <Modal open={openAddAddressForm} onClose={handleCloseAddAddressForm}>
         <Box sx={style}>
-          <AddressForm />
+          <AddressForm handleClose={handleCloseAddAddressForm} />
         </Box>
       </Modal>
 

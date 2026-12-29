@@ -20,6 +20,8 @@ import sellerProductReducer from "./seller/productSlice";
 import productReducer from "./customer/productSlice";
 import sellerReducer from "./seller/sellerSlice";
 import wishlistReducer from "./customer/wishlistSlice";
+import cartReducer from "./customer/cartSlice";
+import addressReducer from "./customer/addressSlice";
 
 const storage = storageModule.default;
 
@@ -30,6 +32,8 @@ const rootReducer = combineReducers({
   // customer
   product: productReducer,
   wishlist: wishlistReducer,
+  cart: cartReducer,
+  address: addressReducer,
 
   // admin
   adminCategory: adminCategoryReducer,
