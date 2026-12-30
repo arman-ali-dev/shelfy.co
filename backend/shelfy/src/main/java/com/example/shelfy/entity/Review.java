@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.DecimalMax;
 import jakarta.validation.constraints.DecimalMin;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
@@ -16,6 +17,7 @@ import java.util.List;
 @Table(name = "reviews")
 @Getter
 @Setter
+@NoArgsConstructor
 public class Review {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -58,5 +60,13 @@ public class Review {
     @Override
     public int hashCode() {
         return Review.class.hashCode();
+    }
+
+    public Review(User user, Product product, Double ratingValue, String comment, List<String> images) {
+        this.user = user;
+        this.product = product;
+        this.ratingValue = ratingValue;
+        this.comment = comment;
+        this.images = images;
     }
 }
