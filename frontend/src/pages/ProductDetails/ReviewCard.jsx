@@ -1,16 +1,7 @@
 import { Avatar, Box, Rating } from "@mui/material";
 import React from "react";
 
-const ReviewCard = () => {
-  const review = {
-    fullName: "John Doe",
-    ratingValue: 5,
-    comment:
-      "Really good quality and value for money. I am very happy with this purchase.",
-    profileImage: "",
-    images: [],
-  };
-
+const ReviewCard = ({ review }) => {
   return (
     <div className="flex justify-between bg-[#FFFFFF] rounded-sm p-5">
       <div className="flex justify-between w-full">
