@@ -3,6 +3,7 @@ import {
   fetchBestSellerProductsApi,
   fetchProductApi,
   fetchProductDetailsApi,
+  fetchProductsByCategoryApi,
   fetchSimilarProductsApi,
 } from "../../services/customer/productService";
 import { checkIsProductInWishlistApi } from "../../services/customer/wishlistService";
@@ -22,6 +23,9 @@ const initialState = {
 
   isProductInWishlist: false,
   isProductInWishlistLoading: false,
+
+  productsByCategory: [],
+  productByCategoryLoading: false,
 };
 
 export const checkIsProductInWishlist = createAsyncThunk(
@@ -169,6 +173,33 @@ export const fetchSimilarProducts = createAsyncThunk(
   },
 );
 
+export const fetchProductsByCategory = createAsyncThunk(
+  "products/fetchByCategory",
+  async (categoryId, { rejectWithValue }) => {
+    try {
+      const res = await fetchProductsByCategoryApi(categoryId);
+
+      return res;
+    } catch (err) {
+      let message = "Unexpected error occurred";
+
+      if (err.response) {
+        const status = err.response.status;
+        const serverMsg = err.response.data?.message;
+
+        if (status >= 500) {
+          message = "Server error, please try later";
+        } else {
+          message = serverMsg || "Something went wrong";
+        }
+      } else if (err.request) {
+        message = "Cannot reach server. Check your internet or try later";
+      }
+
+      return rejectWithValue(message);
+    }
+  },
+);
 const productSlice = createSlice({
   name: "product",
   initialState,
@@ -242,6 +273,17 @@ const productSlice = createSlice({
       })
       .addCase(checkIsProductInWishlist.rejected, (state, _) => {
         state.isProductInWishlistLoading = false;
+      })
+
+      .addCase(fetchProductsByCategory.pending, (state, _) => {
+        state.productByCategoryLoading = true;
+      })
+      .addCase(fetchProductsByCategory.fulfilled, (state, action) => {
+        state.productByCategoryLoading = false;
+        state.productsByCategory = action.payload;
+      })
+      .addCase(fetchProductsByCategory.rejected, (state, _) => {
+        state.productByCategoryLoading = false;
       });
   },
 });

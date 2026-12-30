@@ -16,6 +16,7 @@ import Review from "./pages/Review/Review";
 import SellerDashboard from "./pages/Seller/SellerDashboard";
 import AdminDashboard from "./pages/Admin/AdminDashboard";
 import BecomeSeller from "./pages/Seller/BecomeSeller/BecomeSeller";
+import Product from "./pages/Product/Product";
 
 const App = () => {
   const location = useLocation();
@@ -49,7 +50,8 @@ const App = () => {
     !location.pathname.startsWith("/product-details") &&
     !location.pathname.startsWith("/account") &&
     !location.pathname.startsWith("/seller") &&
-    !location.pathname.startsWith("/admin");
+    !location.pathname.startsWith("/admin") &&
+    !location.pathname.startsWith("/products");
 
   const hideHeader = hideHeaderPaths.includes(location.pathname);
 
@@ -70,6 +72,7 @@ const App = () => {
 
       <Routes>
         <Route element={<Home />} path="/" />
+        <Route path="/products/:categoryId" element={<Product />} />
         <Route
           element={<ProductDetails />}
           path="/product-details/:productId"
