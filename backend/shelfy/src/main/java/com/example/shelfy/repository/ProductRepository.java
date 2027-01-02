@@ -12,6 +12,8 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
 
     List<Product> findAllByIsBestSellerTrueOrderByCreatedAtDesc();
 
+    List<Product> findAllByIsBestSellerFalseOrderByCreatedAtDesc();
+
     List<Product> findAllBySellerOrderByCreatedAtDesc(Seller seller);
 
     List<Product> findAllByCategoryOrderByCreatedAtDesc(Category category);

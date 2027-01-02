@@ -1,4 +1,5 @@
 import {
+  Alert,
   Box,
   Button,
   CircularProgress,
@@ -8,22 +9,63 @@ import {
   Modal,
   Radio,
   RadioGroup,
+  Snackbar,
 } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
 import PricingCard, { PricingCardSkeleton } from "../Cart/PricingCard";
 import { Skeleton } from "@mui/material";
-import AddressCard from "./AddressCard";
-import { useState } from "react";
+import AddressCard, { AddressCardSkeleton } from "./AddressCard";
+import { useEffect, useState } from "react";
 import AddressForm from "../Account/Address/AddressForm";
+import { useDispatch, useSelector } from "react-redux";
+import { fetchAddresses } from "../../store/customer/addressSlice";
+import { createOrder } from "../../store/customer/orderSlice";
+import { useNavigate } from "react-router-dom";
 
 const Checkout = () => {
   const [open, setOpen] = useState(false);
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
 
+  const { addresses, loading } = useSelector((state) => state.address);
+  const { checkoutLoading } = useSelector((state) => state.order);
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    dispatch(fetchAddresses());
+  }, [dispatch]);
+
+  const [selectedAddress, setSelectedAddress] = useState(null);
+
+  const [openSnack, setOpenSnack] = useState(false);
+  const [snackMessage, setSnackMessage] = useState("");
+  const [snackType, setSnackType] = useState("");
+
+  const handleCheckout = async () => {
+    if (!selectedAddress) {
+      setSnackType("error");
+      setSnackMessage("Please select an address!");
+      setOpenSnack(true);
+      return;
+    }
+
+    try {
+      const response = await dispatch(createOrder(selectedAddress.id)).unwrap();
+
+      window.location.href = response.url;
+    } catch (err) {
+      setSnackType("error");
+      setSnackMessage(
+        typeof err === "string" ? err : err?.message || "Something went wrong!",
+      );
+      setOpenSnack(true);
+    }
+  };
+
   return (
     <>
-      {false ? (
+      {loading ? (
         <CheckoutSkeleton />
       ) : (
         <div className="lg:pt-12 pt-6 px-4 sm:px-10 md:px-14 pb-15 lg:pb-25">
@@ -49,8 +91,13 @@ const Checkout = () => {
               <div className="lg:text-sm text-[14px] font-medium space-y-2 lg:space-y-4">
                 <p>Saved Addresses</p>
                 <div className="lg:space-y-3 space-y-2">
-                  {[1, 2, 3].map((a, index) => (
-                    <AddressCard />
+                  {addresses?.map((address) => (
+                    <AddressCard
+                      selectedAddress={selectedAddress}
+                      setSelectedAddress={setSelectedAddress}
+                      key={address.id}
+                      address={address}
+                    />
                   ))}
                 </div>
               </div>
@@ -94,56 +141,12 @@ const Checkout = () => {
               </div>
 
               <div className="border border-gray-300 rounded-md">
-                {true ? (
-                  <div className="p-4">
-                    <h2 className="font-semibold mb-2 text-lg">
-                      Order Summary
-                    </h2>
-
-                    <div className="flex gap-3 items-start">
-                      <div>
-                        <img
-                          src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80&auto=format&fit=crop"
-                          className="w-25 h-30 rounded-sm object-cover"
-                          alt=""
-                        />
-                      </div>
-                      <div className=" space-y-1.5 text-[15px]">
-                        <p>
-                          <strong>Product:</strong>{" "}
-                          {"Nike Air Zoom Running Sneakers For Men"
-                            ?.split(" ")
-                            .slice(0, 2)
-                            .join(" ") + "..."}
-                        </p>
-                        <p>
-                          <strong>Size:</strong> XL
-                        </p>
-                        <p>
-                          <strong>Quantity:</strong> 2
-                        </p>
-                        <p>
-                          <strong>Price:</strong> ₹ 499
-                        </p>
-                      </div>
-                    </div>
-                    <br />
-                    <hr />
-
-                    <Divider />
-                    <div className="font-semibold space-y-3 py-3 px-5">
-                      <div className="flex justify-between items-center lg:text-[16px] text-[14px]">
-                        <span>Total</span>
-                        <span>₹999</span>
-                      </div>
-                    </div>
-                  </div>
-                ) : (
-                  <PricingCard />
-                )}
+                <PricingCard />
 
                 <div className="px-5 py-3">
                   <Button
+                    disabled={checkoutLoading}
+                    onClick={handleCheckout}
                     fullWidth
                     variant="contained"
                     sx={{
@@ -153,10 +156,10 @@ const Checkout = () => {
                       height: "40px",
                     }}
                   >
-                    {false ? (
+                    {checkoutLoading ? (
                       <CircularProgress color="white" size={14} />
                     ) : (
-                      <span className="font-medium"> checkout</span>
+                      <span className="font-medium">checkout</span>
                     )}
                   </Button>
                 </div>
@@ -183,6 +186,21 @@ const Checkout = () => {
           <AddressForm handleClose={handleClose} />
         </Box>
       </Modal>
+
+      <Snackbar
+        open={openSnack}
+        autoHideDuration={3000}
+        onClose={() => setOpenSnack(false)}
+        anchorOrigin={{ vertical: "top", horizontal: "center" }}
+      >
+        <Alert
+          onClose={() => setOpenSnack(false)}
+          severity={snackType}
+          sx={{ width: "100%", fontSize: "13px" }}
+        >
+          {snackMessage}
+        </Alert>
+      </Snackbar>
     </>
   );
 };

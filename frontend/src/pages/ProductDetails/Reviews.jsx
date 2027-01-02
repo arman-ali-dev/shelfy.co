@@ -6,6 +6,7 @@ import ReviewForm from "./ReviewForm";
 import { useDispatch, useSelector } from "react-redux";
 import {
   clearReviews,
+  fetchAverageRatingOfProduct,
   fetchReviewsByProduct,
 } from "../../store/customer/reviewSlice";
 
@@ -14,23 +15,29 @@ const Reviews = ({ productId }) => {
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
 
-  const ratingPercent = {
-    5: 60,
-    4: 25,
-    3: 10,
-    2: 3,
-    1: 2,
-  };
-
-  const averageRating = 4.5;
-  const total = 120;
-
   const dispatch = useDispatch();
-  const { reviews, loading } = useSelector((state) => state.review);
+  const { reviews, loading, averageRating } = useSelector(
+    (state) => state.review,
+  );
+
+  const counts = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+
+  reviews?.forEach((r) => {
+    const star = Math.round(r.ratingValue);
+    if (counts[star] !== undefined) counts[star]++;
+  });
+
+  const total = reviews?.length || 0;
+
+  const ratingPercent = {};
+  for (let star = 1; star <= 5; star++) {
+    ratingPercent[star] = total ? Math.round((counts[star] / total) * 100) : 0;
+  }
 
   useEffect(() => {
     if (productId) {
       dispatch(fetchReviewsByProduct(productId));
+      dispatch(fetchAverageRatingOfProduct(productId));
     }
 
     return () => dispatch(clearReviews());
@@ -103,12 +110,15 @@ const Reviews = ({ productId }) => {
           </div>
 
           <div className="mt-10 space-y-4">
-            {reviews?.map((r) => (
+            {reviews?.slice(0, 2)?.map((r) => (
               <ReviewCard review={r} />
             ))}
 
             <div className="text-center mt-10 mb-5">
-              <Link className="border-gray-700 text-gray-700 font-medium border lg:px-6 px-4 lg:py-2 py-1 rounded-full text-[11px] lg:text-[14px]">
+              <Link
+                to={`/reviews/${productId}`}
+                className="border-gray-700 text-gray-700 font-medium border lg:px-6 px-4 lg:py-2 py-1 rounded-full text-[11px] lg:text-[14px]"
+              >
                 View All
               </Link>
             </div>

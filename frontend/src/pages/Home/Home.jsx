@@ -11,18 +11,25 @@ import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect } from "react";
 
-import { fetchBestSellerProducts } from "../../store/customer/productSlice";
+import {
+  fetchBestSellerProducts,
+  fetchFeaturedProducts,
+} from "../../store/customer/productSlice";
 
 const Home = () => {
   const dispatch = useDispatch();
 
   useEffect(() => {
     dispatch(fetchBestSellerProducts());
+    dispatch(fetchFeaturedProducts());
   }, [dispatch]);
 
-  const { bestSellerProducts, bestSellerLoading } = useSelector(
-    (state) => state.product,
-  );
+  const {
+    bestSellerProducts,
+    bestSellerLoading,
+    featuredProducts,
+    featuredLoading,
+  } = useSelector((state) => state.product);
 
   return (
     <>
@@ -152,7 +159,7 @@ const Home = () => {
             </p>
           </div>
         </div>
-        {/* <Products /> */}
+        <Products loading={featuredLoading} products={featuredProducts} />
       </section>
     </>
   );

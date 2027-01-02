@@ -1,0 +1,742 @@
+[
+  [
+    {
+      "name": "Men's T-Shirts",
+      "description": "Casual and graphic t-shirts",
+      "image": "https://example.com/images/men-tshirts.jpg",
+      "parentCategoryId": 1
+    },
+    {
+      "name": "Men's Shirts",
+      "description": "Formal and casual shirts",
+      "image": "https://example.com/images/men-shirts.jpg",
+      "parentCategoryId": 1
+    },
+    {
+      "name": "Men's Jeans",
+      "description": "Slim, regular and relaxed fit jeans",
+      "image": "https://example.com/images/men-jeans.jpg",
+      "parentCategoryId": 1
+    },
+    {
+      "name": "Men's Footwear",
+      "description": "Sneakers, formal shoes and sandals",
+      "image": "https://example.com/images/men-footwear.jpg",
+      "parentCategoryId": 1
+    },
+    {
+      "name": "Men's Watches",
+      "description": "Analog and digital watches",
+      "image": "https://example.com/images/men-watches.jpg",
+      "parentCategoryId": 1
+    },
+    {
+      "name": "Men's Accessories",
+      "description": "Wallets, belts and sunglasses",
+      "image": "https://example.com/images/men-accessories.jpg",
+      "parentCategoryId": 1
+    },
+    {
+      "name": "Men's Kurtas",
+      "description": "Kurtas and ethnic sets",
+      "image": "https://example.com/images/men-kurtas.jpg",
+      "parentCategoryId": 1
+    },
+    {
+      "name": "Men's Trousers",
+      "description": "Formal and casual trousers",
+      "image": "https://example.com/images/men-trousers.jpg",
+      "parentCategoryId": 1
+    },
+    {
+      "name": "Men's Shorts",
+      "description": "Casual and sports shorts",
+      "image": "https://example.com/images/men-shorts.jpg",
+      "parentCategoryId": 1
+    },
+    {
+      "name": "Men's Jackets",
+      "description": "Jackets and coats",
+      "image": "https://example.com/images/men-jackets.jpg",
+      "parentCategoryId": 1
+    },
+    {
+      "name": "Men's Sweatshirts",
+      "description": "Sweatshirts and hoodies",
+      "image": "https://example.com/images/men-sweatshirts.jpg",
+      "parentCategoryId": 1
+    },
+    {
+      "name": "Men's Suits",
+      "description": "Formal suits",
+      "image": "https://example.com/images/men-suits.jpg",
+      "parentCategoryId": 1
+    },
+    {
+      "name": "Men's Activewear",
+      "description": "Gym and sports clothing",
+      "image": "https://example.com/images/men-activewear.jpg",
+      "parentCategoryId": 1
+    },
+    {
+      "name": "Men's Innerwear",
+      "description": "Vests, briefs and trunks",
+      "image": "https://example.com/images/men-innerwear.jpg",
+      "parentCategoryId": 1
+    },
+    {
+      "name": "Men's Sleepwear",
+      "description": "Night suits and pyjamas",
+      "image": "https://example.com/images/men-sleepwear.jpg",
+      "parentCategoryId": 1
+    },
+    {
+      "name": "Men's Bags",
+      "description": "Backpacks and office bags",
+      "image": "https://example.com/images/men-bags.jpg",
+      "parentCategoryId": 1
+    },
+    {
+      "name": "Men's Grooming",
+      "description": "Shaving and beard care",
+      "image": "https://example.com/images/men-grooming.jpg",
+      "parentCategoryId": 1
+    },
+    {
+      "name": "Men's Perfumes",
+      "description": "Perfumes and deodorants",
+      "image": "https://example.com/images/men-perfumes.jpg",
+      "parentCategoryId": 1
+    },
+    {
+      "name": "Men's Sherwanis",
+      "description": "Wedding and festive sherwanis",
+      "image": "https://example.com/images/men-sherwanis.jpg",
+      "parentCategoryId": 1
+    },
+    {
+      "name": "Men's Track Pants",
+      "description": "Joggers and track pants",
+      "image": "https://example.com/images/men-trackpants.jpg",
+      "parentCategoryId": 1
+    },
+    {
+      "name": "Men's Sweaters",
+      "description": "Pullovers and cardigans",
+      "image": "https://example.com/images/men-sweaters.jpg",
+      "parentCategoryId": 1
+    },
+    {
+      "name": "Men's Socks",
+      "description": "Ankle, crew and formal socks",
+      "image": "https://example.com/images/men-socks.jpg",
+      "parentCategoryId": 1
+    },
+    {
+      "name": "Men's Ties",
+      "description": "Ties, bow ties and pocket squares",
+      "image": "https://example.com/images/men-ties.jpg",
+      "parentCategoryId": 1
+    },
+    {
+      "name": "Men's Caps",
+      "description": "Caps and hats",
+      "image": "https://example.com/images/men-caps.jpg",
+      "parentCategoryId": 1
+    },
+    {
+      "name": "Men's Jewellery",
+      "description": "Chains, rings and bracelets",
+      "image": "https://example.com/images/men-jewellery.jpg",
+      "parentCategoryId": 1
+    },
+    {
+      "name": "Men's Rainwear",
+      "description": "Raincoats and rain jackets",
+      "image": "https://example.com/images/men-rainwear.jpg",
+      "parentCategoryId": 1
+    },
+    {
+      "name": "Men's Thermals",
+      "description": "Winter thermal wear",
+      "image": "https://example.com/images/men-thermals.jpg",
+      "parentCategoryId": 1
+    },
+    {
+      "name": "Men's Swimwear",
+      "description": "Swim shorts and trunks",
+      "image": "https://example.com/images/men-swimwear.jpg",
+      "parentCategoryId": 1
+    },
+    {
+      "name": "Men's Blazers",
+      "description": "Casual and formal blazers",
+      "image": "https://example.com/images/men-blazers.jpg",
+      "parentCategoryId": 1
+    },
+    {
+      "name": "Men's Waistcoats",
+      "description": "Ethnic and formal waistcoats",
+      "image": "https://example.com/images/men-waistcoats.jpg",
+      "parentCategoryId": 1
+    },
+    {
+      "name": "Men's Dhotis",
+      "description": "Traditional dhotis and lungis",
+      "image": "https://example.com/images/men-dhotis.jpg",
+      "parentCategoryId": 1
+    },
+    {
+      "name": "Men's Cargo Pants",
+      "description": "Utility and cargo pants",
+      "image": "https://example.com/images/men-cargos.jpg",
+      "parentCategoryId": 1
+    },
+    {
+      "name": "Men's Sports Shoes",
+      "description": "Running and training shoes",
+      "image": "https://example.com/images/men-sports-shoes.jpg",
+      "parentCategoryId": 1
+    },
+    {
+      "name": "Men's Slippers",
+      "description": "Slippers and flip flops",
+      "image": "https://example.com/images/men-slippers.jpg",
+      "parentCategoryId": 1
+    },
+    {
+      "name": "Men's Boots",
+      "description": "Casual and leather boots",
+      "image": "https://example.com/images/men-boots.jpg",
+      "parentCategoryId": 1
+    },
+    {
+      "name": "Men's Gloves",
+      "description": "Winter and riding gloves",
+      "image": "https://example.com/images/men-gloves.jpg",
+      "parentCategoryId": 1
+    },
+    {
+      "name": "Men's Mufflers",
+      "description": "Mufflers and scarves",
+      "image": "https://example.com/images/men-mufflers.jpg",
+      "parentCategoryId": 1
+    },
+    {
+      "name": "Men's Luggage",
+      "description": "Trolley and duffel bags",
+      "image": "https://example.com/images/men-luggage.jpg",
+      "parentCategoryId": 1
+    },
+    {
+      "name": "Men's Loafers",
+      "description": "Casual and formal loafers",
+      "image": "https://example.com/images/men-loafers.jpg",
+      "parentCategoryId": 1
+    },
+    {
+      "name": "Men's Tracksuits",
+      "description": "Sports and casual tracksuits",
+      "image": "https://example.com/images/men-tracksuits.jpg",
+      "parentCategoryId": 1
+    },
+    {
+      "name": "Men's Helmets",
+      "description": "Riding helmets",
+      "image": "https://example.com/images/men-helmets.jpg",
+      "parentCategoryId": 1
+    },
+    {
+      "name": "Women's Ethnic Wear",
+      "description": "Ethnic sets and fusion wear",
+      "image": "https://example.com/images/women-ethnic.jpg",
+      "parentCategoryId": 2
+    },
+    {
+      "name": "Women's Tops",
+      "description": "Tops and tees",
+      "image": "https://example.com/images/women-tops.jpg",
+      "parentCategoryId": 2
+    },
+    {
+      "name": "Women's Dresses",
+      "description": "Casual and party dresses",
+      "image": "https://example.com/images/women-dresses.jpg",
+      "parentCategoryId": 2
+    },
+    {
+      "name": "Women's Footwear",
+      "description": "Heels, flats and sneakers",
+      "image": "https://example.com/images/women-footwear.jpg",
+      "parentCategoryId": 2
+    },
+    {
+      "name": "Women's Handbags",
+      "description": "Handbags, totes and clutches",
+      "image": "https://example.com/images/women-handbags.jpg",
+      "parentCategoryId": 2
+    },
+    {
+      "name": "Women's Jewellery",
+      "description": "Earrings, necklaces and bangles",
+      "image": "https://example.com/images/women-jewellery.jpg",
+      "parentCategoryId": 2
+    },
+    {
+      "name": "Women's Sarees",
+      "description": "Silk, cotton and party sarees",
+      "image": "https://example.com/images/women-sarees.jpg",
+      "parentCategoryId": 2
+    },
+    {
+      "name": "Women's Kurtis",
+      "description": "Daily and festive kurtis",
+      "image": "https://example.com/images/women-kurtis.jpg",
+      "parentCategoryId": 2
+    },
+    {
+      "name": "Women's Jeans",
+      "description": "Skinny, straight and wide leg jeans",
+      "image": "https://example.com/images/women-jeans.jpg",
+      "parentCategoryId": 2
+    },
+    {
+      "name": "Women's Skirts",
+      "description": "Short and long skirts",
+      "image": "https://example.com/images/women-skirts.jpg",
+      "parentCategoryId": 2
+    },
+    {
+      "name": "Women's Jackets",
+      "description": "Jackets and shrugs",
+      "image": "https://example.com/images/women-jackets.jpg",
+      "parentCategoryId": 2
+    },
+    {
+      "name": "Women's Activewear",
+      "description": "Yoga and gym clothing",
+      "image": "https://example.com/images/women-activewear.jpg",
+      "parentCategoryId": 2
+    },
+    {
+      "name": "Women's Lingerie",
+      "description": "Everyday innerwear",
+      "image": "https://example.com/images/women-lingerie.jpg",
+      "parentCategoryId": 2
+    },
+    {
+      "name": "Women's Sleepwear",
+      "description": "Nightwear and loungewear",
+      "image": "https://example.com/images/women-sleepwear.jpg",
+      "parentCategoryId": 2
+    },
+    {
+      "name": "Women's Watches",
+      "description": "Analog and fashion watches",
+      "image": "https://example.com/images/women-watches.jpg",
+      "parentCategoryId": 2
+    },
+    {
+      "name": "Women's Sunglasses",
+      "description": "Trendy sunglasses",
+      "image": "https://example.com/images/women-sunglasses.jpg",
+      "parentCategoryId": 2
+    },
+    {
+      "name": "Makeup",
+      "description": "Lipstick, foundation and eye makeup",
+      "image": "https://example.com/images/makeup.jpg",
+      "parentCategoryId": 2
+    },
+    {
+      "name": "Skincare",
+      "description": "Creams, serums and face wash",
+      "image": "https://example.com/images/skincare.jpg",
+      "parentCategoryId": 2
+    },
+    {
+      "name": "Women's Lehengas",
+      "description": "Bridal and festive lehengas",
+      "image": "https://example.com/images/women-lehengas.jpg",
+      "parentCategoryId": 2
+    },
+    {
+      "name": "Women's Salwar Suits",
+      "description": "Stitched and unstitched suits",
+      "image": "https://example.com/images/women-salwar-suits.jpg",
+      "parentCategoryId": 2
+    },
+    {
+      "name": "Women's Leggings",
+      "description": "Leggings and jeggings",
+      "image": "https://example.com/images/women-leggings.jpg",
+      "parentCategoryId": 2
+    },
+    {
+      "name": "Women's Trousers",
+      "description": "Formal and casual trousers",
+      "image": "https://example.com/images/women-trousers.jpg",
+      "parentCategoryId": 2
+    },
+    {
+      "name": "Women's Sweaters",
+      "description": "Pullovers and cardigans",
+      "image": "https://example.com/images/women-sweaters.jpg",
+      "parentCategoryId": 2
+    },
+    {
+      "name": "Women's Dupattas",
+      "description": "Dupattas, stoles and scarves",
+      "image": "https://example.com/images/women-dupattas.jpg",
+      "parentCategoryId": 2
+    },
+    {
+      "name": "Women's Wallets",
+      "description": "Wallets and card holders",
+      "image": "https://example.com/images/women-wallets.jpg",
+      "parentCategoryId": 2
+    },
+    {
+      "name": "Women's Belts",
+      "description": "Casual and fashion belts",
+      "image": "https://example.com/images/women-belts.jpg",
+      "parentCategoryId": 2
+    },
+    {
+      "name": "Haircare",
+      "description": "Shampoo, oils and hair masks",
+      "image": "https://example.com/images/haircare.jpg",
+      "parentCategoryId": 2
+    },
+    {
+      "name": "Women's Perfumes",
+      "description": "Perfumes and body mists",
+      "image": "https://example.com/images/women-perfumes.jpg",
+      "parentCategoryId": 2
+    },
+    {
+      "name": "Women's Gowns",
+      "description": "Evening and party gowns",
+      "image": "https://example.com/images/women-gowns.jpg",
+      "parentCategoryId": 2
+    },
+    {
+      "name": "Women's Jumpsuits",
+      "description": "Jumpsuits and playsuits",
+      "image": "https://example.com/images/women-jumpsuits.jpg",
+      "parentCategoryId": 2
+    },
+    {
+      "name": "Women's Blouses",
+      "description": "Saree blouses",
+      "image": "https://example.com/images/women-blouses.jpg",
+      "parentCategoryId": 2
+    },
+    {
+      "name": "Women's Palazzos",
+      "description": "Palazzos and culottes",
+      "image": "https://example.com/images/women-palazzos.jpg",
+      "parentCategoryId": 2
+    },
+    {
+      "name": "Women's Boots",
+      "description": "Ankle and long boots",
+      "image": "https://example.com/images/women-boots.jpg",
+      "parentCategoryId": 2
+    },
+    {
+      "name": "Women's Slippers",
+      "description": "Slippers and flip flops",
+      "image": "https://example.com/images/women-slippers.jpg",
+      "parentCategoryId": 2
+    },
+    {
+      "name": "Women's Backpacks",
+      "description": "College and travel backpacks",
+      "image": "https://example.com/images/women-backpacks.jpg",
+      "parentCategoryId": 2
+    },
+    {
+      "name": "Hair Accessories",
+      "description": "Clips, bands and scrunchies",
+      "image": "https://example.com/images/hair-accessories.jpg",
+      "parentCategoryId": 2
+    },
+    {
+      "name": "Nail Care",
+      "description": "Nail paints and tools",
+      "image": "https://example.com/images/nail-care.jpg",
+      "parentCategoryId": 2
+    },
+    {
+      "name": "Bath and Body",
+      "description": "Body wash and lotions",
+      "image": "https://example.com/images/bath-body.jpg",
+      "parentCategoryId": 2
+    },
+    {
+      "name": "Women's Shorts",
+      "description": "Casual and denim shorts",
+      "image": "https://example.com/images/women-shorts.jpg",
+      "parentCategoryId": 2
+    },
+    {
+      "name": "Women's Sweatshirts",
+      "description": "Sweatshirts and hoodies",
+      "image": "https://example.com/images/women-sweatshirts.jpg",
+      "parentCategoryId": 2
+    },
+    {
+      "name": "Maternity Wear",
+      "description": "Comfortable maternity clothing",
+      "image": "https://example.com/images/maternity.jpg",
+      "parentCategoryId": 2
+    },
+    {
+      "name": "Smartphones",
+      "description": "Android and iOS smartphones",
+      "image": "https://example.com/images/smartphones.jpg",
+      "parentCategoryId": 3
+    },
+    {
+      "name": "Laptops",
+      "description": "Laptops for work, study and gaming",
+      "image": "https://example.com/images/laptops.jpg",
+      "parentCategoryId": 3
+    },
+    {
+      "name": "Headphones",
+      "description": "Headphones and earbuds",
+      "image": "https://example.com/images/headphones.jpg",
+      "parentCategoryId": 3
+    },
+    {
+      "name": "Smart Watches",
+      "description": "Fitness and smart watches",
+      "image": "https://example.com/images/smartwatches.jpg",
+      "parentCategoryId": 3
+    },
+    {
+      "name": "Cameras",
+      "description": "DSLR, mirrorless and action cameras",
+      "image": "https://example.com/images/cameras.jpg",
+      "parentCategoryId": 3
+    },
+    {
+      "name": "Electronic Accessories",
+      "description": "Everyday gadget accessories",
+      "image": "https://example.com/images/electronic-accessories.jpg",
+      "parentCategoryId": 3
+    },
+    {
+      "name": "Tablets",
+      "description": "Android tablets and iPads",
+      "image": "https://example.com/images/tablets.jpg",
+      "parentCategoryId": 3
+    },
+    {
+      "name": "Televisions",
+      "description": "Smart and LED TVs",
+      "image": "https://example.com/images/tvs.jpg",
+      "parentCategoryId": 3
+    },
+    {
+      "name": "Speakers",
+      "description": "Bluetooth speakers and soundbars",
+      "image": "https://example.com/images/speakers.jpg",
+      "parentCategoryId": 3
+    },
+    {
+      "name": "Monitors",
+      "description": "Office and gaming monitors",
+      "image": "https://example.com/images/monitors.jpg",
+      "parentCategoryId": 3
+    },
+    {
+      "name": "Keyboards and Mice",
+      "description": "Wired and wireless input devices",
+      "image": "https://example.com/images/keyboards.jpg",
+      "parentCategoryId": 3
+    },
+    {
+      "name": "Printers",
+      "description": "Inkjet and laser printers",
+      "image": "https://example.com/images/printers.jpg",
+      "parentCategoryId": 3
+    },
+    {
+      "name": "Storage Devices",
+      "description": "Hard disks, SSDs and pen drives",
+      "image": "https://example.com/images/storage.jpg",
+      "parentCategoryId": 3
+    },
+    {
+      "name": "Gaming",
+      "description": "Consoles and controllers",
+      "image": "https://example.com/images/gaming.jpg",
+      "parentCategoryId": 3
+    },
+    {
+      "name": "Networking",
+      "description": "Routers and WiFi extenders",
+      "image": "https://example.com/images/networking.jpg",
+      "parentCategoryId": 3
+    },
+    {
+      "name": "Projectors",
+      "description": "Home and office projectors",
+      "image": "https://example.com/images/projectors.jpg",
+      "parentCategoryId": 3
+    },
+    {
+      "name": "Drones",
+      "description": "Camera drones",
+      "image": "https://example.com/images/drones.jpg",
+      "parentCategoryId": 3
+    },
+    {
+      "name": "Smart Home",
+      "description": "Smart bulbs and plugs",
+      "image": "https://example.com/images/smart-home.jpg",
+      "parentCategoryId": 3
+    },
+    {
+      "name": "Power Banks",
+      "description": "Portable fast charging power banks",
+      "image": "https://example.com/images/power-banks.jpg",
+      "parentCategoryId": 3
+    },
+    {
+      "name": "Chargers and Cables",
+      "description": "Adapters and charging cables",
+      "image": "https://example.com/images/chargers.jpg",
+      "parentCategoryId": 3
+    },
+    {
+      "name": "Mobile Cases",
+      "description": "Phone covers and screen guards",
+      "image": "https://example.com/images/mobile-cases.jpg",
+      "parentCategoryId": 3
+    },
+    {
+      "name": "Webcams",
+      "description": "Webcams for calls and streaming",
+      "image": "https://example.com/images/webcams.jpg",
+      "parentCategoryId": 3
+    },
+    {
+      "name": "Microphones",
+      "description": "USB and wireless microphones",
+      "image": "https://example.com/images/microphones.jpg",
+      "parentCategoryId": 3
+    },
+    {
+      "name": "Graphics Cards",
+      "description": "GPUs for gaming and design",
+      "image": "https://example.com/images/graphics-cards.jpg",
+      "parentCategoryId": 3
+    },
+    {
+      "name": "Computer Components",
+      "description": "Processors, RAM and motherboards",
+      "image": "https://example.com/images/components.jpg",
+      "parentCategoryId": 3
+    },
+    {
+      "name": "E-Readers",
+      "description": "Digital book readers",
+      "image": "https://example.com/images/e-readers.jpg",
+      "parentCategoryId": 3
+    },
+    {
+      "name": "VR Headsets",
+      "description": "Virtual reality headsets",
+      "image": "https://example.com/images/vr-headsets.jpg",
+      "parentCategoryId": 3
+    },
+    {
+      "name": "Security Cameras",
+      "description": "CCTV and WiFi security cameras",
+      "image": "https://example.com/images/security-cameras.jpg",
+      "parentCategoryId": 3
+    },
+    {
+      "name": "Desktop Computers",
+      "description": "Desktop and all-in-one PCs",
+      "image": "https://example.com/images/desktops.jpg",
+      "parentCategoryId": 3
+    },
+    {
+      "name": "Feature Phones",
+      "description": "Basic keypad phones",
+      "image": "https://example.com/images/feature-phones.jpg",
+      "parentCategoryId": 3
+    },
+    {
+      "name": "Home Theatres",
+      "description": "Home theatre systems",
+      "image": "https://example.com/images/home-theatres.jpg",
+      "parentCategoryId": 3
+    },
+    {
+      "name": "Streaming Devices",
+      "description": "TV sticks and streaming boxes",
+      "image": "https://example.com/images/streaming.jpg",
+      "parentCategoryId": 3
+    },
+    {
+      "name": "Camera Lenses",
+      "description": "Lenses for DSLR and mirrorless",
+      "image": "https://example.com/images/lenses.jpg",
+      "parentCategoryId": 3
+    },
+    {
+      "name": "Tripods",
+      "description": "Camera and mobile tripods",
+      "image": "https://example.com/images/tripods.jpg",
+      "parentCategoryId": 3
+    },
+    {
+      "name": "Memory Cards",
+      "description": "SD and microSD cards",
+      "image": "https://example.com/images/memory-cards.jpg",
+      "parentCategoryId": 3
+    },
+    {
+      "name": "UPS and Inverters",
+      "description": "Power backup devices",
+      "image": "https://example.com/images/ups.jpg",
+      "parentCategoryId": 3
+    },
+    {
+      "name": "Scanners",
+      "description": "Document and photo scanners",
+      "image": "https://example.com/images/scanners.jpg",
+      "parentCategoryId": 3
+    },
+    {
+      "name": "Fitness Bands",
+      "description": "Activity and health trackers",
+      "image": "https://example.com/images/fitness-bands.jpg",
+      "parentCategoryId": 3
+    },
+    {
+      "name": "Trimmers and Shavers",
+      "description": "Electric trimmers and shavers",
+      "image": "https://example.com/images/trimmers.jpg",
+      "parentCategoryId": 3
+    },
+    {
+      "name": "Hair Dryers",
+      "description": "Hair dryers and straighteners",
+      "image": "https://example.com/images/hair-dryers.jpg",
+      "parentCategoryId": 3
+    },
+    {
+      "name": "Air Purifiers",
+      "description": "Home air purifiers",
+      "image": "https://example.com/images/air-purifiers.jpg",
+      "parentCategoryId": 3
+    }
+  ]
+]

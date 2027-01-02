@@ -216,11 +216,7 @@ const CategoryTable = () => {
         onClose={() => setOpenSnack(false)}
         anchorOrigin={{ vertical: "top", horizontal: "right" }}
       >
-        <Alert
-          onClose={() => setOpenSnack(false)}
-          severity={snackType}
-          sx={{ width: "100%", fontSize: "13px" }}
-        >
+        <Alert severity={snackType} sx={{ width: "100%", fontSize: "13px" }}>
           {snackMessage}
         </Alert>
       </Snackbar>

@@ -17,6 +17,9 @@ const Navbar = () => {
   const navigate = useNavigate();
   const [isSticky, setIsSticky] = useState(false);
 
+  const { profile } = useSelector((state) => state.user);
+  const { cartItems } = useSelector((state) => state.cart);
+
   useEffect(() => {
     const handleScroll = () => {
       if (window.scrollY > 50) {
@@ -64,7 +67,13 @@ const Navbar = () => {
   return (
     <>
       <div className="relative">
-        <Box className="w-full border-b border-[#bbb6b6] bg-white shadow-sm transition-all duration-300 ease-in-out">
+        <Box
+          className={`w-full border-b border-[#bbb6b6] bg-white shadow-sm transition-all duration-300 ease-in-out ${
+            isSticky
+              ? "fixed top-0 left-0 z-50 translate-y-0 opacity-100"
+              : "relative  opacity-100"
+          }`}
+        >
           <div className="lg:h-17.5 md:h-15 h-12.5 flex items-center justify-between px-4 sm:px-6 lg:px-12">
             <Link
               to="/"
@@ -111,17 +120,17 @@ const Navbar = () => {
 
                     <Link
                       to={
-                        "SELLER" == "SELLER"
+                        profile?.role === "SELLER"
                           ? "/seller"
-                          : "SELLER" == "ADMIN"
+                          : profile?.role == "ADMIN"
                             ? "/admin/categories"
-                            : "/become-seller"
+                            : "/become-a-seller"
                       }
                       className="bg-black hover:bg-white border transition-all duration-100   hover:text-black px-6 py-3 text-[14px] font-medium rounded-xl text-white"
                     >
-                      {"SELLER" == "SELLER"
+                      {profile?.role == "SELLER"
                         ? "Seller Dashboard"
-                        : user?.role == "ADMIN"
+                        : profile?.role == "ADMIN"
                           ? "Admin Dashboard"
                           : "Become a Seller"}
                     </Link>
@@ -162,7 +171,7 @@ const Navbar = () => {
                         <p>
                           <img className="w-5" src={bagIcon} alt="" />
                           <span className="bg-black -top-1 -right-2 h-4 flex justify-center text-[10px] font-medium text-white items-center w-4 rounded-full absolute">
-                            1
+                            {cartItems?.length}
                           </span>
                         </p>
                       </Tooltip>
@@ -217,6 +226,8 @@ const Navbar = () => {
           </Box>
         )}
       </div>
+
+      {isSticky && <div className="h-17" />}
     </>
   );
 };

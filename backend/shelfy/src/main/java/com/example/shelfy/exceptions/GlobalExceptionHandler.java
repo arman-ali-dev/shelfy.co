@@ -167,4 +167,37 @@ public class GlobalExceptionHandler {
                 .status(HttpStatus.FORBIDDEN)
                 .body(responseDto);
     }
+
+
+    @ExceptionHandler(OrderAlreadyCancelledException.class)
+    public ResponseEntity<ExceptionResponse> handleOrderAlreadyCancelledException(
+            OrderAlreadyCancelledException ex, HttpServletRequest request) {
+        ExceptionResponse responseDto = new ExceptionResponse(
+                LocalDateTime.now(),
+                HttpStatus.CONFLICT.value(),
+                HttpStatus.CONFLICT.getReasonPhrase(),
+                ex.getMessage(),
+                request.getRequestURI()
+        );
+
+        return ResponseEntity
+                .status(HttpStatus.CONFLICT)
+                .body(responseDto);
+    }
+
+    @ExceptionHandler(OrderAlreadyDeliveredException.class)
+    public ResponseEntity<ExceptionResponse> handleOrderAlreadyDeliveredException(
+            OrderAlreadyDeliveredException ex, HttpServletRequest request) {
+        ExceptionResponse responseDto = new ExceptionResponse(
+                LocalDateTime.now(),
+                HttpStatus.CONFLICT.value(),
+                HttpStatus.CONFLICT.getReasonPhrase(),
+                ex.getMessage(),
+                request.getRequestURI()
+        );
+
+        return ResponseEntity
+                .status(HttpStatus.CONFLICT)
+                .body(responseDto);
+    }
 }

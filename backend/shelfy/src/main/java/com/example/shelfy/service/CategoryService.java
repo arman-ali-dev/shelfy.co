@@ -21,4 +21,6 @@ public interface CategoryService {
     CategoryResponse updateCategory(Long id, UpdateCategoryRequest request);
 
     Category getCategoryById(Long id);
+
+    String createBulkCategories(List<CreateCategoryRequest> request);
 }

@@ -22,7 +22,6 @@ public class CreateProductRequest {
     private Long categoryId;
 
     @NotEmpty(message = "At least one variant is required")
-    @Valid
     private List<CreateVariantRequest> variants;
 
     private boolean isBestSeller;

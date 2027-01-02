@@ -98,6 +98,7 @@ public class ReviewServiceImpl implements ReviewService {
                 review.getRatingValue(),
                 review.getComment(),
                 review.getImages(),
+                review.getUser().getId(),
                 review.getUser().getFullName(),
                 review.getUser().getProfileImage()
         );

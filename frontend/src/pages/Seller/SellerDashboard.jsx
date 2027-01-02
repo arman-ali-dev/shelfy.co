@@ -17,6 +17,8 @@ import Payment from "./Payment/Payment";
 import TransactionTable from "./Payment/TransactionTable";
 import Profile from "./Account/Profile";
 import AddProduct from "./Products/AddProduct";
+import { logout } from "../../store/authSlice";
+import { useDispatch } from "react-redux";
 
 const menu = [
   {
@@ -74,6 +76,12 @@ const menu2 = [
 
 const SellerDashboard = () => {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
+
+  const handleLogout = () => {
+    dispatch(logout());
+    navigate("/login");
+  };
 
   return (
     <div className="relative">

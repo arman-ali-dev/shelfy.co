@@ -7,6 +7,9 @@ import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import { Pagination, Skeleton } from "@mui/material";
+import { useDispatch, useSelector } from "react-redux";
+import { useEffect, useState } from "react";
+import { fetchTransactions } from "../../../store/seller/transactionSlice";
 
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
   [`&.${tableCellClasses.head}`]: {
@@ -28,6 +31,32 @@ const StyledTableRow = styled(TableRow)(({ theme }) => ({
 }));
 
 const TransactionTable = () => {
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    dispatch(fetchTransactions());
+  }, [dispatch]);
+
+  const { loading, transactions } = useSelector(
+    (state) => state.sellerTransaction,
+  );
+
+  const formatDate = (date) => {
+    return new Date(date).toLocaleDateString("en-GB", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    });
+  };
+
+  // Pagination
+  const [page, setPage] = useState(1);
+  const rowsPerPage = 6;
+
+  const startIndex = (page - 1) * rowsPerPage;
+  const endIndex = startIndex + rowsPerPage;
+  const paginatedTransactions = transactions?.slice(startIndex, endIndex);
+  const totalPages = Math.ceil(transactions?.length / rowsPerPage) || 1;
   return (
     <>
       <TableContainer component={Paper}>
@@ -41,38 +70,40 @@ const TransactionTable = () => {
             </TableRow>
           </TableHead>
           <TableBody>
-            {false &&
-              Array.from(new Array(5)).map((_, index) => (
-                <TableRow key={index}>
-                  <TableCell>
-                    <Skeleton variant="text" width="20%" />
-                  </TableCell>
+            {loading
+              ? Array.from(new Array(5)).map((_, index) => (
+                  <TableRow key={index}>
+                    <TableCell>
+                      <Skeleton variant="text" width="20%" />
+                    </TableCell>
 
-                  <TableCell align="right">
-                    <Skeleton variant="text" width="100%" />
-                  </TableCell>
+                    <TableCell align="right">
+                      <Skeleton variant="text" width="100%" />
+                    </TableCell>
 
-                  <TableCell>
-                    <Skeleton variant="text" width="100%" />
-                  </TableCell>
+                    <TableCell>
+                      <Skeleton variant="text" width="100%" />
+                    </TableCell>
 
-                  <TableCell>
-                    <Skeleton variant="text" width="100%" />
-                  </TableCell>
-                </TableRow>
-              ))}
-            {[1, 2, 3].map((t) => (
-              <StyledTableRow key={t?.id}>
-                <StyledTableCell component="th" scope="row">
-                  12 Jul 2026
-                </StyledTableCell>
-                <StyledTableCell align="right">Arman Ali</StyledTableCell>
-                <StyledTableCell align="right">123</StyledTableCell>
-                <StyledTableCell align="right">599</StyledTableCell>
-              </StyledTableRow>
-            ))}
+                    <TableCell>
+                      <Skeleton variant="text" width="100%" />
+                    </TableCell>
+                  </TableRow>
+                ))
+              : paginatedTransactions?.map((t) => (
+                  <StyledTableRow key={t?.id}>
+                    <StyledTableCell component="th" scope="row">
+                      {formatDate(t.createdAt)}
+                    </StyledTableCell>
+                    <StyledTableCell align="right">
+                      {t.customerName}
+                    </StyledTableCell>
+                    <StyledTableCell align="right">{t.orderId}</StyledTableCell>
+                    <StyledTableCell align="right">{t.amount}</StyledTableCell>
+                  </StyledTableRow>
+                ))}
 
-            {1 === 0 && (
+            {paginatedTransactions?.length === 0 && (
               <TableRow>
                 <TableCell colSpan={4} align="center">
                   No transactions found.
@@ -85,9 +116,9 @@ const TransactionTable = () => {
 
       <div className="mt-10 flex justify-center">
         <Pagination
-          count={10}
-          page={1}
-          onChange={(event, value) => setPage(value)}
+          count={totalPages}
+          page={page}
+          onChange={(_, value) => setPage(value)}
           variant="outlined"
           shape="rounded"
           color="black"

@@ -36,14 +36,6 @@ public class OrderItem {
     @Column(nullable = false)
     private Long totalAmount;
 
-    @Column(nullable = false)
-    @DecimalMin("0.0")
-    @DecimalMax("100.0")
-    private Double discount;
-
-    @Column(nullable = false)
-    private Long finalAmount;
-
     @CreationTimestamp
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;

@@ -33,6 +33,13 @@ public class ProductController {
         return ResponseEntity.ok(response);
     }
 
+    @GetMapping("/featured")
+    public ResponseEntity<List<ProductResponse>> getFeaturedProductsHandler() {
+        List<ProductResponse> response = productService.getFeaturedProducts();
+        return ResponseEntity.ok(response);
+    }
+
+
     @GetMapping("/category/{categoryId}")
     public ResponseEntity<List<ProductResponse>> getProductsByCategoryHandler(@PathVariable Long categoryId) {
         List<ProductResponse> response = productService.getProductsByCategory(categoryId);

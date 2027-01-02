@@ -7,9 +7,9 @@ import { Box, IconButton } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 
 const filters = {
-  discounts: [10, 30, 50],
-  colors: ["black", "blue", "red", "green"],
-  specifications: { Size: ["S", "M", "L", "XL"] },
+  discounts: [10, 30, 40, 50, 60],
+  colors: ["black", "blue", "red", "green", "black", "brown"],
+  specifications: { Size: ["S", "M", "L", "XL", "XXL"] },
   minPrice: 499,
   maxPrice: 2499,
 };

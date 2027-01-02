@@ -64,6 +64,7 @@ public class UserServiceImpl implements UserService {
 
     private UserProfileResponse mapToUserProfileResponse(User user) {
         return new UserProfileResponse(
+                user.getId(),
                 user.getFullName(),
                 user.getEmail(),
                 user.getPhoneNumber(),

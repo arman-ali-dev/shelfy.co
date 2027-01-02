@@ -94,7 +94,7 @@ export const deleteProduct = createAsyncThunk(
 );
 
 const productSlice = createSlice({
-  name: "adminProduct",
+  name: "sellerProduct",
   initialState,
   reducers: {},
   extraReducers: (builder) => {

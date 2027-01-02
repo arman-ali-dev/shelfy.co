@@ -26,9 +26,7 @@ const refundedSteps = [
   { name: "Refunded", value: "REFUNDED" },
 ];
 
-const OrderStepper = () => {
-  const orderStatus = "PENDING";
-
+const OrderStepper = ({ orderStatus }) => {
   const [statusStep, setStatusStep] = useState(steps);
 
   useEffect(() => {

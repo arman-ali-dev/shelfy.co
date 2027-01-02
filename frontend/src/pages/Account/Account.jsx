@@ -20,6 +20,8 @@ import Orders from "./Orders/Orders";
 import OrderDetails from "./Orders/OrderDetails";
 import Wishlist from "./Wishlist/WIshlist";
 import Security from "./Security/Security";
+import { useDispatch } from "react-redux";
+import { logout } from "../../store/authSlice";
 
 const menu = [
   {
@@ -57,6 +59,7 @@ const menu = [
 const Account = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const dispatch = useDispatch();
   const [openDrawer, setOpenDrawer] = useState(false);
 
   const toggleDrawer = () => {
@@ -70,9 +73,7 @@ const Account = () => {
 
   const handleLogout = () => {
     dispatch(logout());
-    dispatch(setJwt(""));
-    dispatch(setAuthenticated(false));
-    navigate("/");
+    navigate("/login");
   };
 
   return (
@@ -145,7 +146,10 @@ const Account = () => {
             <Route path="/" element={<UserDetails />} />
             <Route path="addresses" element={<Address />} />
             <Route path="orders" element={<Orders />} />
-            <Route path="order/3/2" element={<OrderDetails />} />
+            <Route
+              path="order/:orderId/:orderItemId"
+              element={<OrderDetails />}
+            />
             <Route path="wishlist" element={<Wishlist />} />
             <Route path="security" element={<Security />} />
           </Routes>

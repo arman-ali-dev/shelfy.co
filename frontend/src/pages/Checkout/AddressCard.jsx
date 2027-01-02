@@ -2,22 +2,20 @@ import { Radio, Skeleton } from "@mui/material";
 import { useDispatch, useSelector } from "react-redux";
 import { removeAddress } from "../../store/customer/addressSlice";
 
-const AddressCard = () => {
-  const { deletedId } = useSelector((state) => state.address);
-  const dispatch = useDispatch();
+const AddressCard = ({ selectedAddress, setSelectedAddress, address }) => {
+  const isSelected = selectedAddress?.id === address.id;
 
-  const handleDeleteCartItem = () => {
-    dispatch(removeAddress(item.id));
-  };
   return (
     <>
       <div
+        onClick={() => setSelectedAddress(address)}
         className={`lg:p-5 p-2 border rounded-md flex cursor-pointer ${
-          false ? "border-black" : "border-gray-300"
+          isSelected ? "border-black" : "border-gray-300"
         }`}
       >
         <div>
           <Radio
+            checked={isSelected}
             name="selectedAddress"
             sx={{
               color: "black",
@@ -29,11 +27,14 @@ const AddressCard = () => {
         </div>
 
         <div className="lg:space-y-3 space-y-2 pt-2.5">
-          <h1 className="mb-0"> Arman Ali</h1>
-          <p>madina colony, jhotwara, jaipur, rajasthan - 302012</p>
+          <h1 className="mb-0">{address.name}</h1>
+          <p>
+            {address.address}, {address.locality}, {address.city},{" "}
+            {address.state} - {address.pinCode}
+          </p>
           <p>
             <strong>Mobile No. : </strong>
-            +91 7665407031
+            +91 {address.phoneNumber}
           </p>
         </div>
       </div>

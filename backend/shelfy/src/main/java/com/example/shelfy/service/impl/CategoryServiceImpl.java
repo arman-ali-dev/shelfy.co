@@ -77,6 +77,24 @@ public class CategoryServiceImpl implements CategoryService {
                 .orElseThrow(() -> new ResourceNotFoundException("Category not found"));
     }
 
+    @Override
+    public String createBulkCategories(List<CreateCategoryRequest> request) {
+
+        for (CreateCategoryRequest item : request) {
+            Category parentCategory = this.getCategoryById(item.getParentCategoryId());
+
+            Category category = new Category();
+            category.setName(item.getName());
+            category.setDescription(item.getDescription());
+            category.setParentCategory(parentCategory);
+            category.setImage(item.getImage());
+
+            mapToCategoryResponse(categoryRepository.save(category));
+        }
+
+        return "Categories created successfully";
+    }
+
     private CategoryResponse mapToCategoryResponse(Category category) {
         return new CategoryResponse(
                 category.getId(),

@@ -10,6 +10,11 @@ export const fetchBestSellerProductsApi = async () => {
   return response.data;
 };
 
+export const fetchFeaturedProductsApi = async () => {
+  const response = await api.get("/api/products/featured");
+  return response.data;
+};
+
 export const fetchProductDetailsApi = async (id) => {
   const response = await api.get(`/api/products/${id}`);
   return response.data;

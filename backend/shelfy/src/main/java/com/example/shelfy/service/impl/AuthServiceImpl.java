@@ -39,6 +39,10 @@ public class AuthServiceImpl implements AuthService {
             throw new DuplicateResourceException("User is already exists");
         }
 
+        if (userRepository.existsByPhoneNumber(request.getPhoneNumber())) {
+            throw new DuplicateResourceException("Phone number is already used");
+        }
+
         User user = new User(
                 request.getFullName(),
                 request.getEmail(),

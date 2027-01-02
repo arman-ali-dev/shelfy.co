@@ -1,6 +1,7 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import {
   fetchBestSellerProductsApi,
+  fetchFeaturedProductsApi,
   fetchProductApi,
   fetchProductDetailsApi,
   fetchProductsByCategoryApi,
@@ -14,6 +15,9 @@ const initialState = {
 
   bestSellerProducts: [],
   bestSellerLoading: false,
+
+  featuredProducts: [],
+  featuredLoading: false,
 
   productDetails: null,
   productLoading: false,
@@ -94,6 +98,36 @@ export const fetchBestSellerProducts = createAsyncThunk(
     try {
       const res = await fetchBestSellerProductsApi();
       console.log("best ", res);
+
+      return res;
+    } catch (err) {
+      console.log(res);
+
+      let message = "Unexpected error occurred";
+
+      if (err.response) {
+        const status = err.response.status;
+        const serverMsg = err.response.data?.message;
+
+        if (status >= 500) {
+          message = "Server error, please try later";
+        } else {
+          message = serverMsg || "Something went wrong";
+        }
+      } else if (err.request) {
+        message = "Cannot reach server. Check your internet or try later";
+      }
+
+      return rejectWithValue(message);
+    }
+  },
+);
+
+export const fetchFeaturedProducts = createAsyncThunk(
+  "products/fetchFeatured",
+  async (_, { rejectWithValue }) => {
+    try {
+      const res = await fetchFeaturedProductsApi();
 
       return res;
     } catch (err) {
@@ -240,6 +274,17 @@ const productSlice = createSlice({
       })
       .addCase(fetchBestSellerProducts.rejected, (state, _) => {
         state.bestSellerLoading = false;
+      })
+
+      .addCase(fetchFeaturedProducts.pending, (state, _) => {
+        state.featuredLoading = true;
+      })
+      .addCase(fetchFeaturedProducts.fulfilled, (state, action) => {
+        state.featuredLoading = false;
+        state.featuredProducts = action.payload;
+      })
+      .addCase(fetchFeaturedProducts.rejected, (state, _) => {
+        state.featuredLoading = false;
       })
 
       .addCase(fetchProductDetails.pending, (state, _) => {

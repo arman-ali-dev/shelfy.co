@@ -50,6 +50,8 @@ public class Order {
     @Column(nullable = false)
     private LocalDateTime deliverDateTime;
 
+    private String stripeSessionId;
+
     @CreationTimestamp
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;

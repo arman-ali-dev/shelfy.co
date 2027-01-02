@@ -1,14 +1,40 @@
 import {
+  Alert,
   Avatar,
   Box,
   CircularProgress,
   IconButton,
   Rating,
   Skeleton,
+  Snackbar,
 } from "@mui/material";
 import DeleteIcon from "@mui/icons-material/Delete";
+import { useDispatch, useSelector } from "react-redux";
+import { deleteReview } from "../../store/customer/reviewSlice";
+import { useState } from "react";
 
-const ReviewCard = () => {
+const ReviewCard = ({ review }) => {
+  const { profile } = useSelector((state) => state.user);
+
+  const { deletedId } = useSelector((state) => state.review);
+  const dispatch = useDispatch();
+
+  const [openSnack, setOpenSnack] = useState(false);
+  const [snackMessage, setSnackMessage] = useState("");
+  const [snackType, setSnackType] = useState("success");
+
+  const handleDelete = async () => {
+    try {
+      await dispatch(deleteReview(review.id)).unwrap();
+      setSnackType("success");
+      setSnackMessage("Review deleted");
+      setOpenSnack(true);
+    } catch (err) {
+      setSnackType("error");
+      setSnackMessage(err);
+      setOpenSnack(true);
+    }
+  };
   return (
     <>
       <div className="flex justify-between bg-[#FFFFFF] rounded-sm  p-5">
@@ -17,7 +43,7 @@ const ReviewCard = () => {
             <div item xs={1}>
               <Box>
                 <Avatar
-                  src="https://static.vecteezy.com/system/resources/previews/009/292/244/original/default-avatar-icon-of-social-media-user-vector.jpg"
+                  src={review.profileImage}
                   className="text-white"
                   sx={{
                     width: { xs: 40, lg: 47 },
@@ -32,7 +58,7 @@ const ReviewCard = () => {
               <div className="space-y-1.5">
                 <div>
                   <p className="font-semibold text-[14px] lg:text-[16px]">
-                    Arman Ali
+                    {review.fullName}
                   </p>
                 </div>
 
@@ -44,16 +70,11 @@ const ReviewCard = () => {
                     size="small"
                   />
                   <p className="text-gray-500 text-[14px] lg:text-[15px]">
-                    Excellent product
+                    {review.comment}
                   </p>
 
                   <div className="mt-2 flex gap-2">
-                    {[
-                      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80&auto=format&fit=crop",
-                      "https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=600&q=80&auto=format&fit=crop",
-                      "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600&q=80&auto=format&fit=crop",
-                      "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=600&q=80&auto=format&fit=crop",
-                    ].map((elem) => (
+                    {review.images.map((elem) => (
                       <img
                         className="lg:w-16 w-10 cursor-pointer lg:h-14 h-10 rounded-sm object-cover object-top"
                         src={elem}
@@ -67,16 +88,38 @@ const ReviewCard = () => {
           </div>
 
           <div>
-            <IconButton sx={{ color: "black" }} size="small">
-              {false ? (
-                <CircularProgress color="black" size={12} />
-              ) : (
-                <DeleteIcon sx={{ fontSize: 20 }} />
-              )}
-            </IconButton>
+            {review.userId === profile?.id && (
+              <IconButton
+                onClick={handleDelete}
+                disabled={deletedId === review.id}
+                sx={{ color: "black" }}
+                size="small"
+              >
+                {deletedId === review.id ? (
+                  <CircularProgress color="black" size={12} />
+                ) : (
+                  <DeleteIcon sx={{ fontSize: 20 }} />
+                )}
+              </IconButton>
+            )}
           </div>
         </div>
       </div>
+
+      <Snackbar
+        open={openSnack}
+        autoHideDuration={3000}
+        onClose={() => setOpenSnack(false)}
+        anchorOrigin={{ vertical: "top", horizontal: "right" }}
+      >
+        <Alert
+          onClose={() => setOpenSnack(false)}
+          severity={snackType}
+          sx={{ width: "100%", fontSize: "13px" }}
+        >
+          {snackMessage}
+        </Alert>
+      </Snackbar>
     </>
   );
 };

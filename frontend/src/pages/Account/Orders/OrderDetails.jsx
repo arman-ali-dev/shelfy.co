@@ -1,39 +1,75 @@
 import {
+  Alert,
   Box,
   Button,
   CircularProgress,
   Divider,
   Skeleton,
+  Snackbar,
 } from "@mui/material";
 import OrderStepper from "./OrderStepper";
 import PaymentsIcon from "@mui/icons-material/Payments";
+import { useParams } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { useEffect, useState } from "react";
+import {
+  cancelOrder,
+  clearOrderDetails,
+  fetchOrderDetails,
+} from "../../../store/customer/orderSlice";
 
 const OrderDetails = () => {
+  const { orderId, orderItemId } = useParams();
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    if (orderId && orderItemId) {
+      dispatch(
+        fetchOrderDetails({
+          orderId,
+          orderItemId,
+        }),
+      );
+    }
+
+    return () => dispatch(clearOrderDetails());
+  }, [dispatch, orderId, orderItemId]);
+
+  const { orderDetails, cancelLoading } = useSelector((state) => state.order);
+
+  // cancel order
+
+  const [openSnack, setOpenSnack] = useState(false);
+  const [snackMessage, setSnackMessage] = useState("");
+  const [snackType, setSnackType] = useState("");
+
+  const handleCancel = async () => {
+    try {
+      await dispatch(cancelOrder(orderId)).unwrap();
+      setSnackType("success");
+      setSnackMessage("Order cancelled");
+      setOpenSnack(true);
+    } catch (err) {
+      console.log(err);
+
+      setSnackType("error");
+      setSnackMessage(err);
+      setOpenSnack(true);
+    }
+  };
+
   return (
     <>
       <Box>
         <section className="flex flex-col gap-5 justify-center items-center">
           <img
             className="w-25 rounded-md"
-            src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80&auto=format&fit=crop"
+            src={orderDetails?.orderItems[0].productImage}
             alt=""
           />
           <div className="text-sm space-y-1 text-center">
-            <h1 className="font-bold">Arman's shop</h1>
-            <p>
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquam
-              fugit ea harum asperiores quam maiores dolorum a hic maxime, ex
-              exercitationem ab necessitatibus est optio rem error accusamus,
-              possimus cum reprehenderit eos. Odit facilis, omnis, quia quidem
-              dolores nostrum odio optio mollitia, veritatis quisquam ut sed
-              eveniet vel eligendi rem? Explicabo eveniet illum assumenda
-              reiciendis quis quod neque consectetur provident dolorem
-              laudantium corrupti numquam fuga voluptates, repellat commodi
-              exercitationem rem? Hic alias modi dolores doloremque aperiam.
-              Praesentium blanditiis similique minima, deleniti natus molestias
-              labore nesciunt voluptates eos, ducimus at! Beatae harum officiis
-              illum, libero veniam a sapiente suscipit ea unde?
-            </p>
+            <h1 className="font-bold">{orderDetails?.businessName}</h1>
+            <p>{orderDetails?.orderItems[0].productDescription}</p>
             <p>
               <strong>Size: </strong>
               XL
@@ -51,7 +87,7 @@ const OrderDetails = () => {
       </Box>
 
       <section className="border mt-4 p-5 border-gray-300 rounded-md">
-        <OrderStepper />
+        <OrderStepper orderStatus={orderDetails?.status} />
       </section>
 
       <section className="pt-5">
@@ -59,12 +95,18 @@ const OrderDetails = () => {
           <h1 className="font-bold pb-3">Delivery Address</h1>
           <div className="text-sm space-y-2">
             <div className="flex gap-5 font-medium">
-              <p>Arman ali</p>
+              <p>{orderDetails?.addressResponse.name}</p>
               <Divider flexItem orientation="vertical" />
-              <p>+91 7665407031</p>
+              <p>+91 {orderDetails?.addressResponse.phoneNumber}</p>
             </div>
 
-            <p>madina colony, jhotwara, jaipur, rajasthan - 302012</p>
+            <p>
+              {orderDetails?.addressResponse?.address},{" "}
+              {orderDetails?.addressResponse.locality},{" "}
+              {orderDetails?.addressResponse.city},{" "}
+              {orderDetails?.addressResponse.state} -{" "}
+              {orderDetails?.addressResponse.pinCode}
+            </p>
           </div>
         </div>
 
@@ -81,7 +123,9 @@ const OrderDetails = () => {
               </p>
             </div>
 
-            <p className="font-medium">₹1000.00</p>
+            <p className="font-medium">
+              ₹{orderDetails?.orderItems[0].totalAmount}
+            </p>
           </div>
 
           <div className="px-5">
@@ -94,24 +138,26 @@ const OrderDetails = () => {
           <Divider />
           <div className="px-5 py-5">
             <p className="text-xs">
-              <strong>Sold By: </strong> Arman's shop
+              <strong>Sold By: </strong> {orderDetails?.businessName}
             </p>
           </div>
 
           <div className="p-10">
             <Button
+              onClick={handleCancel}
+              disabled={cancelLoading || orderDetails?.status === "CANCELLED"}
               color="error"
               sx={{ py: "0.7rem", textTransform: "capitalize" }}
               variant={false ? "contained" : "outlined"}
               fullWidth
             >
-              {false ? (
+              {cancelLoading ? (
                 <div className="flex items-center gap-2">
                   <CircularProgress color="red" size={14} />
                   Canceling...
                 </div>
-              ) : false ? (
-                "Order Canceled"
+              ) : orderDetails?.status === "CANCELLED" ? (
+                "Order Cancelled"
               ) : (
                 "Cancel Order"
               )}
@@ -119,6 +165,17 @@ const OrderDetails = () => {
           </div>
         </div>
       </section>
+
+      <Snackbar
+        open={openSnack}
+        autoHideDuration={3000}
+        onClose={() => setOpenSnack(false)}
+        anchorOrigin={{ vertical: "top", horizontal: "right" }}
+      >
+        <Alert severity={snackType} sx={{ width: "100%", fontSize: "13px" }}>
+          {snackMessage}
+        </Alert>
+      </Snackbar>
     </>
   );
 };

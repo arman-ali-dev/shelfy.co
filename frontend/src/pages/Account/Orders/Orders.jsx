@@ -2,35 +2,48 @@ import React, { useEffect } from "react";
 import OrderItem from "./OrderItem";
 import { Box, Skeleton } from "@mui/material";
 import NoOrders from "./NoOrders";
+import { useDispatch, useSelector } from "react-redux";
+import { fetchOrders } from "../../../store/customer/orderSlice";
 
 const Orders = () => {
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    dispatch(fetchOrders());
+  }, [dispatch]);
+
+  const { orders, loading } = useSelector((state) => state.order);
+
   return (
     <div className="text-sm">
-      {1 > 0 && (
+      {orders?.length > 0 && (
         <div className="pb-5">
           <h1 className="font-semibold">All Orders</h1>
           <p className="capitalize">from anytime</p>
         </div>
       )}
 
-      {false ? (
+      {loading ? (
         <div className="space-y-4">
           <OrderSkeleton />
           <OrderSkeleton />
         </div>
-      ) : 1 === 0 ? (
+      ) : orders?.length === 0 ? (
         <NoOrders />
       ) : (
         <div className="space-y-4">
-          {[1].map((order) => (
-            <div className="border border-[#d5d5d5] p-3 rounded-md">
-              <h2 className="font-semibold">Order #123</h2>
-              <p className="text-[14px]">Total: ₹999</p>
+          {orders.map((order) => (
+            <div
+              key={order.id}
+              className="border border-[#d5d5d5] p-3 rounded-md"
+            >
+              <h2 className="font-semibold">Order #{order.id}</h2>
+              <p className="text-[14px]">Total: ₹{order.totalAmount}</p>
               <p className="text-[14px] mb-2">Items:</p>
 
               <div className="space-y-2">
-                {[1, 2, 3].map((item) => (
-                  <OrderItem />
+                {order.orderItems.map((item) => (
+                  <OrderItem key={item.id} order={order} item={item} />
                 ))}
               </div>
             </div>

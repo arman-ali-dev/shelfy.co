@@ -7,7 +7,14 @@ export const createReviewApi = async (productId, data) => {
 
 export const fetchReviewsByProductApi = async (productId) => {
   const response = await api.get(`/api/reviews/${productId}/all`);
-  console.log("reviews: ", response.data);
-
   return response.data;
+};
+
+export const fetchAverageRatingOfProductApi = async (productId) => {
+  const response = await api.get(`/api/reviews/${productId}/avg-rating`);
+  return response.data;
+};
+
+export const deleteReviewApi = async (reviewId) => {
+  const response = await api.delete(`/api/reviews/${reviewId}`);
 };

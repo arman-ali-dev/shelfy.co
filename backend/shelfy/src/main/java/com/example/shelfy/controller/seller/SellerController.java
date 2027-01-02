@@ -12,17 +12,12 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/sellers")
+@RequestMapping("/api/seller")
 @RequiredArgsConstructor
 public class SellerController {
 
     private final SellerService sellerService;
 
-    @PostMapping("/apply")
-    public ResponseEntity<AuthResponse> becomeSellerHandler(@RequestBody @Valid BecomeSellerRequest request) {
-        AuthResponse response = sellerService.becomeSeller(request);
-        return ResponseEntity.status(HttpStatus.CREATED).body(response);
-    }
 
     @GetMapping("/profile")
     public ResponseEntity<SellerProfileResponse> getProfileHandler() {

@@ -1,10 +1,23 @@
 import { Avatar } from "@mui/material";
 import ElectricBoltIcon from "@mui/icons-material/ElectricBolt";
+import { useNavigate } from "react-router-dom";
 
-const OrderItem = () => {
+const OrderItem = ({ item, order }) => {
+  const navigate = useNavigate();
+
+  const formatDate = (date) => {
+    return new Date(date).toLocaleDateString("en-GB", {
+      day: "2-digit",
+      month: "long",
+      year: "numeric",
+    });
+  };
   return (
     <>
-      <div className="text-sm bg-white lg:p-5 p-3 space-y-4 border border-gray-300 rounded-md cursor-pointer">
+      <div
+        onClick={() => navigate(`/account/order/${order.id}/${item.id}`)}
+        className="text-sm bg-white lg:p-5 p-3 space-y-4 border border-gray-300 rounded-md cursor-pointer"
+      >
         <div className="flex items-center gap-2 lg:gap-3">
           <div>
             <Avatar
@@ -21,10 +34,10 @@ const OrderItem = () => {
 
           <div>
             <h1 className="font-bold mt-0.5 lg:mt-0 text-black text-[12px] lg:text-[14px]">
-              Confirmed
+              {order.status}
             </h1>
             <p className="font-medium text-gray-500 text-[12px] lg:text-[14px]">
-              Arriving By 1 Apr 2026
+              Arriving By {formatDate(order.deliverDateTime)}
             </p>
           </div>
         </div>
@@ -33,18 +46,21 @@ const OrderItem = () => {
           <div>
             <img
               className="w-22.5 h-27.5 object-cover rounded-sm"
-              src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80&auto=format&fit=crop"
+              src={item.productImage}
               alt=""
             />
           </div>
 
           <div className="w-full space-y-1">
             <h1 className="font-bold lg:text-[16px] text-[12px]">
-              Arman's shop
+              {order.businessName}
             </h1>
-            <p className="lg:text-[16px] text-[11px]">Microsoft</p>
             <p className="lg:text-[16px] text-[11px]">
-              <strong>Size: </strong> XL
+              <strong>Quantity: </strong> {item.quantity}
+            </p>
+
+            <p className="lg:text-[16px] text-[11px]">
+              <strong>Size: </strong> {item.size}
             </p>
           </div>
         </div>

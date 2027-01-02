@@ -2,10 +2,59 @@ import ReviewCard, { ReviewCardSkeleton } from "./ReviewCard";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import { IconButton } from "@mui/material";
 import { Skeleton } from "@mui/material";
+import { useDispatch, useSelector } from "react-redux";
+import { useNavigate, useParams } from "react-router-dom";
+import {
+  clearReviews,
+  fetchAverageRatingOfProduct,
+  fetchReviewsByProduct,
+} from "../../store/customer/reviewSlice";
+import {
+  clearProductDetails,
+  fetchProductDetails,
+} from "../../store/customer/productSlice";
+import { useEffect } from "react";
 
 const Review = () => {
-  return false ? (
+  const { id } = useParams();
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const { reviews, loading } = useSelector((state) => state.review);
+  const { productDetails, productLoading } = useSelector(
+    (state) => state.product,
+  );
+
+  const counts = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+
+  reviews?.forEach((r) => {
+    const star = Math.round(r.ratingValue);
+    if (counts[star] !== undefined) counts[star]++;
+  });
+
+  const total = reviews?.length || 0;
+
+  const ratingPercent = {};
+  for (let star = 1; star <= 5; star++) {
+    ratingPercent[star] = total ? Math.round((counts[star] / total) * 100) : 0;
+  }
+
+  useEffect(() => {
+    if (id) {
+      dispatch(fetchProductDetails(id));
+      dispatch(fetchReviewsByProduct(id));
+      dispatch(fetchAverageRatingOfProduct(id));
+    }
+
+    return () => {
+      dispatch(clearProductDetails());
+      dispatch(clearReviews());
+    };
+  }, [dispatch, id]);
+
+  return loading || productLoading ? (
     <ProductReviewSkeleton />
+  ) : reviews?.length === 0 ? (
+    <p className="text-center text-bold text-xl mt-5">No reviews.</p>
   ) : (
     <div className="p-4 lg:px-14 pt-4 pb-10 ">
       <IconButton onClick={() => navigate(-1)} sx={{ color: "black" }}>
@@ -15,31 +64,38 @@ const Review = () => {
         <section className="w-full  md:w-1/2 lg:w-[30%] space-y-2">
           <img
             className="rounded-sm w-full object-cover lg:h-137.5 h-75 object-top"
-            src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80&auto=format&fit=crop"
+            src={productDetails?.variants[0].images[0]}
             alt=""
           />
           <div className="mt-5">
             <div>
               <p className="font-bold lg:text-xl text-md">
-                Nike Air Zoom Running Sneakers For Men
+                {productDetails?.name}
               </p>
               <p className="lg:text-[16px] text-sm text-gray-600">
-                Lightweight breathable running shoes with cushioned sole and
-                strong grip for daily training and casual wear
+                {productDetails?.description?.length > 20
+                  ? productDetails?.description.slice(0, 20) + "..."
+                  : productDetails?.description}
               </p>
             </div>
 
             <div className="price flex items-center gap-3 lg:text-xl text-md mt-2 lg:mt-3">
-              <span className="font-sans text-gray-800">₹ 499</span>
-              <span className="thin-line-through text-gray-400">₹ 599</span>
-              <span className="text-[#00927c] font-semibold">10%</span>
+              <span className="font-sans text-gray-800">
+                ₹ {productDetails?.variants[0].sellingPrice}
+              </span>
+              <span className="thin-line-through text-gray-400">
+                ₹ {productDetails?.variants[0].mrpPrice}
+              </span>
+              <span className="text-[#00927c] font-semibold">
+                {Math.round(productDetails?.variants[0].discount)}%
+              </span>
             </div>
           </div>
         </section>
 
         <section className="md:w-[70%] bg-gray-100 px-6 py-8 rounded-md">
           <div className="space-y-3">
-            {[1, 2, 3].map((r) => (
+            {reviews.map((r) => (
               <ReviewCard review={r} />
             ))}
           </div>

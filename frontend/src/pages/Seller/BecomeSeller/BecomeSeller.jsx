@@ -1,8 +1,10 @@
 import { useState } from "react";
 import {
+  Alert,
   Button,
   CircularProgress,
   IconButton,
+  Snackbar,
   Step,
   StepLabel,
   Stepper,
@@ -10,6 +12,11 @@ import {
 } from "@mui/material";
 import KeyboardBackspaceIcon from "@mui/icons-material/KeyboardBackspace";
 import { useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { becomeSellerSchema } from "../../../validations/becomeSellerSchema";
+import { useForm } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { becomeSellerApi } from "../../../services/customer/sellerService";
 
 const initialValues = {
   businessName: "",
@@ -95,6 +102,19 @@ const steps = [
 
 const BecomeSeller = () => {
   const navigate = useNavigate();
+
+  const {
+    register,
+    handleSubmit,
+    setError,
+    trigger,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    resolver: yupResolver(becomeSellerSchema),
+    mode: "onBlur",
+    defaultValues: initialValues,
+  });
+
   const [activeStep, setActiveStep] = useState(0);
 
   const isLastStep = activeStep === steps.length - 1;
@@ -104,15 +124,31 @@ const BecomeSeller = () => {
     setActiveStep((prev) => prev - 1);
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const handleNext = async () => {
+    const currentFieldNames = currentFields.map((field) => field.name);
 
-    if (!isLastStep) {
+    const isValid = await trigger(currentFieldNames);
+
+    if (isValid) {
       setActiveStep((prev) => prev + 1);
-      return;
     }
   };
 
+  const [openSnack, setOpenSnack] = useState(false);
+  const [snackMessage, setSnackMessage] = useState("");
+  const [snackType, setSnackType] = useState("success");
+
+  const onSubmit = async (data) => {
+    try {
+      const response = await becomeSellerApi(data);
+      localStorage.setItem("token", response.jwt);
+      navigate("/");
+    } catch (err) {
+      setSnackType("error");
+      setSnackMessage(err?.message || "Something went wrong!");
+      setOpenSnack(true);
+    }
+  };
   return (
     <>
       <div className="absolute top-20 left-80">
@@ -122,7 +158,14 @@ const BecomeSeller = () => {
       </div>
       <div className="h-screen flex justify-center items-center overflow-hidden px-3 md:px-6">
         <form
-          onSubmit={handleSubmit}
+          onSubmit={
+            isLastStep
+              ? handleSubmit(onSubmit)
+              : (e) => {
+                  e.preventDefault();
+                  handleNext();
+                }
+          }
           className="w-full max-w-xl max-h-full overflow-y-auto rounded-md shadow-lg py-6 px-5 md:px-8"
         >
           <h1 className="text-center font-bold lg:text-3xl text-xl pb-5">
@@ -146,33 +189,28 @@ const BecomeSeller = () => {
               </Step>
             ))}
           </Stepper>
-
           <div className="grid grid-cols-2 gap-x-5 gap-y-5">
-            {currentFields.map(({ name, label, optional, half }) => (
+            {currentFields.map(({ name, label, optional, half, type }) => (
               <div
                 key={name}
                 className={half ? "col-span-2 md:col-span-1" : "col-span-2"}
               >
-                <TextField
-                  fullWidth
-                  name={name}
-                  label={optional ? `${label} (optional)` : label}
-                  InputProps={{
-                    sx: {
-                      "& .MuiInputBase-input": {
-                        fontSize: { xs: "13px", md: "16px" },
-                        "&::placeholder": {
-                          fontSize: { xs: "13px", md: "16px" },
-                          color: "#888",
-                          opacity: 1,
-                        },
-                      },
-                    },
-                  }}
-                  InputLabelProps={{
-                    sx: { fontSize: { xs: "13px", md: "16px" } },
-                  }}
+                <input
+                  {...register(name)}
+                  type={type === "phone10" ? "tel" : type || "text"}
+                  id={name}
+                  placeholder={`${label}${optional ? " (optional)" : ""}`}
+                  aria-invalid={!!errors[name]}
+                  className={`${
+                    errors[name] ? "border-red-500" : "border-[#B7B7B7]"
+                  } outline-0 w-full border text-[16px] px-4 py-3 rounded-md`}
                 />
+
+                {errors[name] && (
+                  <p className="text-red-500 text-[12px] mt-1 ml-1">
+                    {errors[name].message}
+                  </p>
+                )}
               </div>
             ))}
           </div>
@@ -199,19 +237,39 @@ const BecomeSeller = () => {
               fullWidth
               type="submit"
               variant="contained"
+              disabled={isSubmitting}
               sx={{
                 py: { xs: "8px", md: "11px" },
                 textTransform: "capitalize",
-                background: "#000",
+                backgroundColor: "#000",
+                "&:hover": {
+                  backgroundColor: "#222",
+                },
               }}
             >
-              <span className="font-medium text-[13px] lg:text-[14px]">
-                {isLastStep ? "Become Seller" : "Next"}
+              <span className="font-medium text-[13px] lg:text-[14px] flex items-center justify-center gap-2">
+                {isSubmitting && <CircularProgress size={16} color="inherit" />}
+                {isSubmitting
+                  ? "Please wait..."
+                  : isLastStep
+                    ? "Become Seller"
+                    : "Next"}
               </span>
             </Button>
           </div>
         </form>
       </div>
+
+      <Snackbar
+        open={openSnack}
+        autoHideDuration={3000}
+        onClose={() => setOpenSnack(false)}
+        anchorOrigin={{ vertical: "top", horizontal: "right" }}
+      >
+        <Alert severity={snackType} sx={{ width: "100%", fontSize: "13px" }}>
+          {snackMessage}
+        </Alert>
+      </Snackbar>
     </>
   );
 };

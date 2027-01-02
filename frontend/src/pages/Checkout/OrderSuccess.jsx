@@ -1,7 +1,10 @@
 import checkImage from "../../assets/check.png";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 
 const OrderSuccess = () => {
+  const [searchParams] = useSearchParams();
+
+  const orderId = searchParams.get("orderId");
   return (
     <>
       <div className="h-[85vh] flex justify-center items-center">
@@ -11,23 +14,15 @@ const OrderSuccess = () => {
           <h2 class="font-medium lg:text-[26px] text-[20px] mt-2">
             Order Confirmed
           </h2>
-          <p class="lg:text-[15px] text-[12px] px-14 lg:px-0 font-medium -mt-0.5">
-            Thank you for your order. We've sent a confirmation email to your
-            address.
-          </p>
           <p class="lg:text-[14px] text-[12px] font-medium ">
-            Order number: #ORD-10600
+            Thank you for your order. Order number: #ORD-{orderId}
           </p>
 
-          <div class="lg:mt-7 mt-5">
+          <div class="lg:mt-4 mt-5">
             <Link
               to="/"
-              class="bg-black/10 px-10 lg:py-2.5 py-2 text-black text-[13px] lg:text-[15px] font-medium inline-block  rounded-sm"
+              class="bg-black ml-2 px-10 lg:py-2.5 py-2 text-white text-[13px] lg:text-[15px] font-medium inline-block  rounded-sm"
             >
-              Back To Home
-            </Link>
-
-            <Link class="bg-black ml-2 px-10 lg:py-2.5 py-2 text-white text-[13px] lg:text-[15px] font-medium inline-block  rounded-sm">
               Back To Home
             </Link>
           </div>

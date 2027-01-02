@@ -18,6 +18,8 @@ import Coupons from "./CouponCode/Coupons";
 import Sellers from "./Seller/Sellers";
 import Users from "./User/Users";
 import AddCoupon from "./CouponCode/AddCoupon";
+import { useDispatch } from "react-redux";
+import { logout } from "../../store/authSlice";
 
 const menu = [
   {
@@ -70,6 +72,12 @@ const menu2 = [
 
 const AdminDashboard = () => {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
+
+  const handleLogout = () => {
+    dispatch(logout());
+    navigate("/login");
+  };
   return (
     <div className="relative">
       <div className="lg:hidden flex items-center justify-between px-4 py-2 border-b border-gray-300 bg-white shadow-sm sticky top-0 z-30">

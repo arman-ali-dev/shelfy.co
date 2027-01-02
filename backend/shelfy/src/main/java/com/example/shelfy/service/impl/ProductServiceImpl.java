@@ -116,6 +116,14 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
+    public List<ProductResponse> getFeaturedProducts() {
+        return productRepository.findAllByIsBestSellerFalseOrderByCreatedAtDesc()
+                .stream()
+                .map(this::mapToProductResponse)
+                .toList();
+    }
+
+    @Override
     public List<ProductResponse> getProductsBySeller(Long sellerId) {
         Seller seller = sellerService.getSellerById(sellerId);
         return productRepository.findAllBySellerOrderByCreatedAtDesc(seller)
@@ -180,7 +188,7 @@ public class ProductServiceImpl implements ProductService {
                         product.getCategory().getName(),
                         product.getCategory().getDescription(),
                         product.getCategory().getImage(),
-                        product.getCategory().getParentCategory() == null ? null : product.getCategory().getParentCategory().getId() ),
+                        product.getCategory().getParentCategory() == null ? null : product.getCategory().getParentCategory().getId()),
                 product.getVariants()
                         .stream()
                         .map(this::mapToVariantResponse)

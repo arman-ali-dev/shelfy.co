@@ -14,6 +14,7 @@ public class ReviewResponse {
     private Double ratingValue;
     private String comment;
     private List<String> images;
+    private Long userId;
     private String fullName;
     private String profileImage;
 }

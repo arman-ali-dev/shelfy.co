@@ -24,6 +24,9 @@ import cartReducer from "./customer/cartSlice";
 import addressReducer from "./customer/addressSlice";
 import categoryReducer from "./customer/categorySlice";
 import reviewReducer from "./customer/reviewSlice";
+import orderReducer from "./customer/orderSlice";
+import sellerOrderReducer from "./seller/orderSlice";
+import sellerTransactionReducer from "./seller/transactionSlice";
 
 const storage = storageModule.default;
 
@@ -38,6 +41,7 @@ const rootReducer = combineReducers({
   address: addressReducer,
   category: categoryReducer,
   review: reviewReducer,
+  order: orderReducer,
 
   // admin
   adminCategory: adminCategoryReducer,
@@ -47,13 +51,14 @@ const rootReducer = combineReducers({
 
   // seller
   sellerProduct: sellerProductReducer,
+  sellerOrder: sellerOrderReducer,
+  sellerTransaction: sellerTransactionReducer,
   seller: sellerReducer,
 });
 
 const persistConfig = {
   key: "root",
   storage,
-  whitelist: ["auth"],
 };
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);

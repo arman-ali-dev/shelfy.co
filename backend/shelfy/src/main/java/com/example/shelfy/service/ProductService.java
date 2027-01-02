@@ -18,6 +18,8 @@ public interface ProductService {
 
     List<ProductResponse> getBestSellerProducts();
 
+    List<ProductResponse> getFeaturedProducts();
+
     List<ProductResponse> getProductsBySeller(Long sellerId);
 
     List<ProductResponse> getProductsByCategory(Long categoryId);
